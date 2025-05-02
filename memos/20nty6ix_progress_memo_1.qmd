@@ -4,10 +4,9 @@ subtitle: |
   | Final Project 
   | Data Science 3 with R (STAT 301-3)
 author:
-  - name: GROUP MEMBER 1
-  - name: GROUP MEMBER 2
-  - name: GROUP MEMBER 3
-  - name: GROUP MEMBER 4
+  - name: Andrew Ladhani
+  - name: Reed Malcom
+  - name: William Xie
 date: today
 
 format:
@@ -28,29 +27,12 @@ reference-location: margin
 citation-location: margin 
 ---
 
-::: {.callout-important}
-## Memo format
-
-Like all other submissions for this course, we expect the memo to be neat and well organized. This a template to get you started. 
-
-You should make this document your own. You should remove this block when making this document your own.
-
-:::
-
 ::: {.callout-tip icon=false}
 
 ## Github Repo Link
 
-To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
+[Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
 
-[https://your-github-repo-url](https://your-github-repo-url)
-
-:::
-
-::: {.callout-warning}
-GitHub (free account) cannot store large files. If you try to commit and push a large dataset you will have an ERROR! Any file over 100 MB (100,000 KB) needs to be added to the `.gitignore` file BEFORE committing.
-
-**May need to do that for files in your final project!**
 :::
 
 ## Data source
