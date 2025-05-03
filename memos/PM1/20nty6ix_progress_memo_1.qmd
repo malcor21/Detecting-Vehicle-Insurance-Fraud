@@ -1,0 +1,75 @@
+---
+title: "Progress Memo 1"
+subtitle: |
+  | Final Project 
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Andrew Ladhani
+  - name: Reed Malcom
+  - name: William Xie
+date: today
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
+
+:::
+
+## Data source
+
+Our final project will utilize the “Vehicle Insurance Claim Fraud Detection” dataset on Kaggle, which was uploaded in 2022 by user Shivam Bansal.[^1] According to the attached discussion page, the dataset was taken from a 2020 Oracle case study. The ultimate source of the dataset is not quite clear from Oracle’s blog[^2] or demo GitHub repository,[^3] but we elect to use it on account of its reputable source and the lack of “red flags” indicating synthetic data.
+
+[^1]: Shivam Bansal (2022), [Vehicle Insurance Claim Fraud Detection](https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection)
+
+[^2]: Charlie Berger (2020), [A Two-Step Process for Detecting Fraud using Oracle Machine Learning](https://blogs.oracle.com/machinelearning/post/a-two-step-process-for-detecting-fraud-using-oracle-machine-learning)
+
+[^3]: AnalyticsandDataOracleUserCommunity (2021), [Machine Learning/claims](https://github.com/AnalyticsandDataOracleUserCommunity/MachineLearning.git)
+
+## Why this data
+
+Using a dataset of vehicle insurance claims, we seek to predict the presence of fraud based on the claim and demographic characteristics. Our project will constitute a two-class classification problem using `fraudfound_p` as the target variable.
+
+Fraud forecasting presents not only an interesting academic problem but also a practical business tool: given a sufficiently powerful model, a vehicle insurance company could use machine learning methods for preliminary claim evaluation, flagging suspect cases for potential litigation and guiding the allocation of legal resources. Although this project’s dataset is from 1994-1996, it nevertheless could serve as a useful test case for future work on claims in the modern vehicle insurance landscape given predictor continuity.
+
+## Data quality & complexity check
+
+The dataset contains 15,420 observations. The dataset contains a total of 29 categorical variables and 3 numerical variables, throughout which no missingness exists. 7 categorical variables are related to date (e.g. month of year, week of month). Many variables which are traditionally numerical (such as vehicle price or deductible) are binned into categorical variables within the dataset, which explains why there are so many more categorical variables than numerical.
+
+We expect that only minimal tidying will be necessary for the dataset. It might be useful to reword unwieldy factor values, such as `Sport - Collision`, within the categorical variables. Other cleaning steps could coincide with preprocessing decisions; for example, we might choose to combine the `DayOfWeekClaimed`, `WeekOfMonthClaimed`, and `MonthClaimed` into a single comprehensive date predictor. 
+
+## Potential data issues
+
+![Distribution of fraud claims](../../figures/fraud_dist.jpg){#fig-fraud_dist}
+
+The target variable is a binary variable with 14,497 instances where no fraud was found and 923 instances where fraud was found. The majority/minority class ratio is approximately 15.7:1. We expect to use downsampling to adjust the ratio to 10:1, and using upsampling on the training set to adjust the ratio of the training set to 3:1. 
+
+## Misc
+
+The general timeline for our group project is as follows:
+
+* Week 5 - Project Memo 1
+* Week 6 - Tidying data + Data spending
+* Week 7 - Training set EDA, upsampling/downsampling, initial splits + folds, begin feature engineering
+* Week 8 - Feature Engineering + Basic models, tune initial models + model evaluation; Project Memo 2
+* Week 9 - More feature engineering + refined models, start writing final report.
+* Week 10 - Finish refining models, final model evaluation, finish final model report/executive summary.
