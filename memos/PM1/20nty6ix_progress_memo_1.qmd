@@ -49,7 +49,7 @@ Our final project will utilize the “Vehicle Insurance Claim Fraud Detection”
 
 Using a dataset of vehicle insurance claims, we seek to predict the presence of fraud based on the claim and demographic characteristics. Our project will constitute a two-class classification problem using `fraudfound_p` as the target variable.
 
-Fraud forecasting presents not only an interesting academic problem but also a practical business tool: given a sufficiently powerful model, a vehicle insurance company could use machine learning methods for preliminary claim evaluation, flagging suspect cases for potential litigation and guiding the allocation of legal resources. Although this project’s dataset is from 1994-1996, it nevertheless could serve as a useful test case for future work on claims in the modern vehicle insurance landscape given predictor continuity.
+Fraud forecasting presents not only an interesting academic problem but also a practical business tool: given a sufficiently powerful model, a vehicle insurance company could use machine learning methods for preliminary claim evaluation, flagging suspect cases for potential litigation and guiding the allocation of legal resources. Although this project’s dataset is from 1994-1996, it could nevertheless serve as a useful test case for future work on claims in the modern vehicle insurance landscape given predictor continuity.
 
 ## Data quality & complexity check
 
