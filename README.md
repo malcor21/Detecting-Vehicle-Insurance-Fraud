@@ -1,9 +1,34 @@
-## Basic repo setup for final project
+## Final Project Repo Setup
 
-Describe project and general structure of repo ...
+## Overview
 
-Basic edits!
+This is the GitHub repository for Group 20nty6ix's Stat 301-3 Final Project. This project
+seeks to employ machine learning workflows to for vehicle insurance claim fraud prediction. 
 
-Reed - test commit
+### Data Source
 
-Will test commit
+Our final project will utilize the “Vehicle Insurance Claim Fraud Detection” dataset on Kaggle, which was uploaded in 2022 by user Shivam Bansal.[^1] According to the attached discussion page, the dataset was taken from a 2020 Oracle case study. The ultimate source of the dataset is not quite clear from Oracle’s blog[^2] or demo GitHub repository,[^3] but we elect to use it on account of its reputable source and the lack of “red flags” indicating synthetic data.
+
+[^1]: Shivam Bansal (2022), [Vehicle Insurance Claim Fraud Detection](https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection)
+
+[^2]: Charlie Berger (2020), [A Two-Step Process for Detecting Fraud using Oracle Machine Learning](https://blogs.oracle.com/machinelearning/post/a-two-step-process-for-detecting-fraud-using-oracle-machine-learning)
+
+[^3]: AnalyticsandDataOracleUserCommunity (2021), [Machine Learning/claims](https://github.com/AnalyticsandDataOracleUserCommunity/MachineLearning.git)
+
+## Table of Contents
+
+### Sub-directories
+
+- [`data`](data): contains original insurance claim and splitting objects
+- [`figures`](figures): contains plots displayed in the memos and final report
+- [`memos`](memos): contains the project memos detailing earlier parts of the project
+
+## Contact Information
+
+This project was completed for a Northwestern University course on the Data
+Science Minor track of the Program in Statistics. The creators of this project
+can be contacted at:
+
+- Andrew Ladhani
+- Reed Malcolm, reedmalcolm2025@u.northwestern.edu
+- William Xie
