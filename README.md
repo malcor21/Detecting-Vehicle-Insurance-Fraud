@@ -31,4 +31,4 @@ can be contacted at:
 
 - Andrew Ladhani
 - Reed Malcolm, reedmalcolm2025@u.northwestern.edu
-- William Xie
+- William Xie, williamxie2025@u.northwestern.edu
