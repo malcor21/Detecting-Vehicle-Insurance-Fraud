@@ -1,13 +1,9 @@
 # Missingness & factor EDA
 
 # Load package(s)
-library(tidymodels)
 library(tidyverse)
 library(here)
 library(naniar)
-
-# handle common conflicts
-tidymodels_prefer()
 
 # load in data
 fraud_oracle <- read_csv(here("data/fraud_oracle.csv")) |>
