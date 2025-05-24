@@ -79,10 +79,31 @@ nbayes_wflow <-
   add_recipe(recipe_basic)
 
 # fit workflows/models ----
+keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
+
+# tune/fit workflow/model ----
+tic.clearlog() # clear log
+tic("nbayes") # start clock
+
 nbayes_fit <- nbayes_wflow |>
   fit_resamples(resamples = fraud_fold_upsampled, control = keep_pred)
 
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_nbayes <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
+
 # write out results (fitted/trained workflows) ----
 
-save(nbayes_fit, file = here("results/nbayes_fit.rda"))
+save(nbayes_fit,
+     tictoc_nbayes, 
+     file = here("results/nbayes_fit.rda")
+)
 
