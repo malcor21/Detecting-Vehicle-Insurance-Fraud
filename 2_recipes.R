@@ -10,3 +10,15 @@ tidymodels_prefer()
 
 # load in dataset
 load(here("data/fraud_training.rda"))
+
+# load in recipe
+recipe_basic <- recipe(fraud_found_p ~., data = fraud_training) |>
+  step_rm(policy_number, year) |>
+  step_dummy(all_nominal_predictors()) |>
+  step_zv(all_numeric_predictors()) |>
+  step_normalize(all_numeric_predictors())
+
+save(
+  recipe_basic,
+  file = here("recipes/recipe_basic.rda")
+)
