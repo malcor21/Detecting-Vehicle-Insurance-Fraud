@@ -43,7 +43,7 @@ tic.clearlog() # clear log
 tic("null") # start clock
 
 null_fit <- null_wflow |>
-  fit_resamples(resamples = fraud_fold_upsampled, control = keep_pred)
+  fit_resamples(resamples = fraud_fold_upsample, control = keep_pred)
 
 toc(log = TRUE)
 

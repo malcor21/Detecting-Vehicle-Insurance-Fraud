@@ -9,7 +9,7 @@ library(naniar)
 fraud_oracle <- read_csv(here("data/fraud_oracle.csv")) |>
   janitor::clean_names() |>
   mutate(
-    fraud_found_p = as.factor(fraud_found_p)
+    across(.cols = -c(age, policy_number, week_of_month, week_of_month_claimed, rep_number, deductible, driver_rating, year), .fns = as.factor)
   )
 
 # viewing data ----
