@@ -83,4 +83,5 @@ fraud_fold_upsample <- fraud_upsample %>%
     strata = fraud_found_p
   )
 
+save(fraud_upsample, file = here("data/fraud_upsample.rda"))
 save(fraud_fold_upsample, file = here("data/fraud_fold_upsample.rda"))
