@@ -1,0 +1,45 @@
+---
+title: "Progress Memo 2"
+subtitle: |
+  | Final Project 
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Andrew Ladhani
+  - name: Reed Malcom
+  - name: William Xie
+date: today
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
+
+:::
+
+## Analysis Plan
+
+
+## Initial Model Fitting Results
+
+
+## Next Steps
+
