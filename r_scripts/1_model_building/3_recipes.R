@@ -10,6 +10,7 @@ tidymodels_prefer()
 
 # load in dataset
 load(here("data/fraud_training.rda"))
+load(here("results/var_select_fit_rf.rda"))
 
 # create recipes
 recipe_basic <- recipe(fraud_found_p ~., data = fraud_training) |>
@@ -39,4 +40,7 @@ save(
   recipe_basic_tree,
   file = here("recipes/recipe_basic_tree.rda")
 )
+
+# Random Forest Variable Selection Recipe ----
+
 

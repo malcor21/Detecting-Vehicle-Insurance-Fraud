@@ -102,7 +102,7 @@ optimal_wflow <- extract_workflow(rf_tuned) |>
 var_select_fit_rf <- fit(optimal_wflow, fraud_upsample)
 
 # look at vars
-var_select_fit_rf |> vip::vi() |> slice_head(n = 20)
+var_select_fit_rf |> vip::vi() |> View()
 
 # write out variable selection results ----
 save(var_select_fit_rf, file = here("results/var_select_fit_rf.rda"))
