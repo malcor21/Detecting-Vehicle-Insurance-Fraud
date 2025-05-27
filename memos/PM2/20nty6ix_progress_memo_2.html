@@ -9,9 +9,9 @@
 <meta name="author" content="Andrew Ladhani">
 <meta name="author" content="Reed Malcom">
 <meta name="author" content="William Xie">
-<meta name="dcterms.date" content="2025-05-04">
+<meta name="dcterms.date" content="2025-05-27">
 
-<title>Progress Memo 1</title>
+<title>Progress Memo 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3054,21 +3054,19 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#data-source" id="toc-data-source" class="nav-link active" data-scroll-target="#data-source">Data source</a></li>
-  <li><a href="#why-this-data" id="toc-why-this-data" class="nav-link" data-scroll-target="#why-this-data">Why this data</a></li>
-  <li><a href="#data-quality-complexity-check" id="toc-data-quality-complexity-check" class="nav-link" data-scroll-target="#data-quality-complexity-check">Data quality &amp; complexity check</a></li>
-  <li><a href="#potential-data-issues" id="toc-potential-data-issues" class="nav-link" data-scroll-target="#potential-data-issues">Potential data issues</a></li>
-  <li><a href="#misc" id="toc-misc" class="nav-link" data-scroll-target="#misc">Misc</a></li>
+  <li><a href="#analysis-plan" id="toc-analysis-plan" class="nav-link active" data-scroll-target="#analysis-plan">Analysis Plan</a></li>
+  <li><a href="#initial-model-fitting-results" id="toc-initial-model-fitting-results" class="nav-link" data-scroll-target="#initial-model-fitting-results">Initial Model Fitting Results</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
   </ul>
 </nav>
 </div>
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Progress Memo 1</h1>
+<h1 class="title">Progress Memo 2</h1>
 <p class="subtitle lead"></p><div class="line-block">Final Project<br>
 Data Science 3 with R (STAT 301-3)</div><p></p>
 </div>
@@ -3089,7 +3087,7 @@ Data Science 3 with R (STAT 301-3)</div><p></p>
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 4, 2025</p>
+      <p class="date">May 27, 2025</p>
     </div>
   </div>
   
@@ -3114,29 +3112,15 @@ Github Repo Link
 <p><a href="https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git">Team 26 Github Repo Link</a></p>
 </div>
 </div>
-<section id="data-source" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="data-source">Data source</h2>
-<p>Our final project will utilize the “Vehicle Insurance Claim Fraud Detection” dataset on Kaggle, which was uploaded in 2022 by user Shivam Bansal.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> According to the attached discussion page, the dataset was taken from a 2020 Oracle case study. The ultimate source of the dataset is not quite clear from Oracle’s blog<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> or demo GitHub repository,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> but we elect to use it on account of its reputable source and the lack of “red flags” indicating synthetic data.</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup> Shivam Bansal (2022), <a href="https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection">Vehicle Insurance Claim Fraud Detection</a></p></div><div id="fn2"><p><sup>2</sup> Charlie Berger (2020), <a href="https://blogs.oracle.com/machinelearning/post/a-two-step-process-for-detecting-fraud-using-oracle-machine-learning">A Two-Step Process for Detecting Fraud using Oracle Machine Learning</a></p></div><div id="fn3"><p><sup>3</sup> AnalyticsandDataOracleUserCommunity (2021), <a href="https://github.com/AnalyticsandDataOracleUserCommunity/MachineLearning.git">Machine Learning/claims</a></p></div></div></section>
-<section id="why-this-data" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-data">Why this data</h2>
-<p>Using a dataset of vehicle insurance claims, we seek to predict the presence of fraud based on the claim and demographic characteristics. Our project will constitute a two-class classification problem using <code>fraudfound_p</code> as the target variable.</p>
-<p>Fraud forecasting presents not only an interesting academic problem but also a practical business tool: given a sufficiently powerful model, a vehicle insurance company could use machine learning methods for preliminary claim evaluation, flagging suspect cases for potential litigation and guiding the allocation of legal resources. Although this project’s dataset is from 1994-1996, it nevertheless could serve as a useful test case for future work on claims in the modern vehicle insurance landscape given predictor continuity.</p>
+<section id="analysis-plan" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-plan">Analysis Plan</h2>
 </section>
-<section id="data-quality-complexity-check" class="level2">
-<h2 class="anchored" data-anchor-id="data-quality-complexity-check">Data quality &amp; complexity check</h2>
-<p>The dataset contains 15,420 observations. The dataset contains a total of 29 categorical variables and 3 numerical variables, throughout which no missingness exists. 7 categorical variables are related to date (e.g. month of year, week of month). Many variables which are traditionally numerical (such as vehicle price or deductible) are binned into categorical variables within the dataset, which explains why there are so many more categorical variables than numerical.</p>
-<p>We expect that only minimal tidying will be necessary for the dataset. It might be useful to reword unwieldy factor values, such as <code>Sport - Collision</code>, within the categorical variables. Other cleaning steps could coincide with preprocessing decisions; for example, we might choose to combine the <code>DayOfWeekClaimed</code>, <code>WeekOfMonthClaimed</code>, and <code>MonthClaimed</code> into a single comprehensive date predictor.</p>
+<section id="initial-model-fitting-results" class="level2">
+<h2 class="anchored" data-anchor-id="initial-model-fitting-results">Initial Model Fitting Results</h2>
 </section>
-<section id="potential-data-issues" class="level2">
-<h2 class="anchored" data-anchor-id="potential-data-issues">Potential data issues</h2>
-<p>The target variable is a binary variable with 14,497 instances where no fraud was found and 923 instances where fraud was found. The majority/minority class ratio is approximately 15.7:1. We expect to use downsampling to adjust the ratio to 10:1, and using upsampling on the training set to adjust the ratio of the training set to 3:1.</p>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
 </section>
-<section id="misc" class="level2">
-<h2 class="anchored" data-anchor-id="misc">Misc</h2>
-<p>The general timeline for our group project is as follows: * Week 5 - Project Memo 1 * Week 6 - Tidying data + Data spending * Week 7 - Training set EDA, upsampling/downsampling, initial splits + folds, begin feature engineering * Week 8 - Feature Engineering + Basic models, tune initial models + model evaluation; Project Memo 2 * Week 9 - More feature engineering + refined models, start writing final report. * Week 10 - Finish refining models, final model evaluation, finish final model report/executive summary.</p>
-</section>
-
 
 </main>
 <!-- /main column -->
