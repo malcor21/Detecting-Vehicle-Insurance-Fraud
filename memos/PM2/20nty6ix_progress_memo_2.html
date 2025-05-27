@@ -3105,18 +3105,70 @@ Data Science 3 with R (STAT 301-3)</div><p></p>
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Github Repo Link
+Tip
 </div>
 </div>
-<div class="callout-body-container callout-body">
+<section id="github-repo-link" class="level2 callout-body-container callout-body">
+<h2 class="anchored" data-anchor-id="github-repo-link">Github Repo Link</h2>
 <p><a href="https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git">Team 26 Github Repo Link</a></p>
-</div>
+</section>
 </div>
 <section id="analysis-plan" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-plan">Analysis Plan</h2>
 </section>
 <section id="initial-model-fitting-results" class="level2">
 <h2 class="anchored" data-anchor-id="initial-model-fitting-results">Initial Model Fitting Results</h2>
+<div class="cell">
+<div id="tbl-initial-results" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-initial-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Optimal model results for each initial workflow
+</figcaption>
+<div aria-describedby="tbl-initial-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">mean_roc_auc</th>
+<th style="text-align: right;">num_models</th>
+<th style="text-align: right;">std_err</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">boost_tree</td>
+<td style="text-align: left;">0.988</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nearest_neighbor</td>
+<td style="text-align: left;">0.947</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">logistic_reg</td>
+<td style="text-align: left;">0.815</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.003</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">null_model</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The above <a href="#tbl-initial-results" class="quarto-xref">Table 1</a> shows the optimal performance for each workflow that has been fitted. The baseline null model performs worse than its peers by a large, significant margin, suggesting that predictive model has been useful for the Oracle fraud dataset.</p>
+<p>The most powerful workflow is boosted trees, which produces a significantly higher average roc_auc than the following model. That roc_auc value of 0.988 is already quite high, indicating that the optimal boosted tree model can identify a large proportion of true fraud cases without inflating the false positive rate.</p>
 </section>
 <section id="next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>

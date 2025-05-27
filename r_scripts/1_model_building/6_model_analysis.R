@@ -19,8 +19,8 @@ for (path in paths){
   load(path)
 }
 
-# combined results ---- # can add future tuning objects to this
-combined_results <-
+# initial results ----# can add future tuning objects to this or create new objects
+initial_results <-
   as_workflow_set(
     null = null_fit,
     en = en_tuned,
@@ -29,7 +29,7 @@ combined_results <-
   )
 
 # combined autoplot
-combined_results %>% 
+initial_results %>% 
   autoplot(metric = "roc_auc") +
   labs(
     y = "Roc_auc",
@@ -38,8 +38,8 @@ combined_results %>%
   ) +
   guides(shape = "none")
 
-# combined results table
-combined_results %>% 
+# initial results table
+initial_results_table <- initial_results %>% 
   collect_metrics() %>% 
   filter(.metric == "roc_auc") %>% 
   slice_max(mean, by = wflow_id) %>% 
@@ -52,7 +52,11 @@ combined_results %>%
   rename(
     `mean_roc_auc` = mean,
     `num_models` = n
-  )
+  ) %>% 
+  relocate(mode, mean_roc_auc, std_err)
+
+# saving initial results table ----
+save(initial_results_table, file = here("results/initial_results_table.rda"))
 
 # best hyperparameters
 show_best(bt_tuned, metric = "roc_auc")

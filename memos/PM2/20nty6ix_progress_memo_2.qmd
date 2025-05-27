@@ -29,6 +29,19 @@ citation-location: margin
 
 ::: {.callout-tip icon=false}
 
+```{r}
+#| label: load-packages-data
+#| echo: false
+
+# loading packages
+library(tidyverse)
+library(here)
+
+# loading objects
+load(here("results/initial_results_table.rda"))
+```
+
+
 ## Github Repo Link
 
 [Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
@@ -40,6 +53,25 @@ citation-location: margin
 
 ## Initial Model Fitting Results
 
+```{r}
+#| label: tbl-initial-results
+#| tbl-cap: "Optimal model results for each initial workflow"
+#| echo: false
+
+initial_results_table %>% 
+  knitr::kable(digits = 3)
+```
+
+The above @tbl-initial-results shows the optimal performance for each workflow that
+has been fitted. The baseline null model performs worse than its peers by a large,
+significant margin, suggesting that predictive model has been useful for the Oracle
+fraud dataset. 
+
+The most powerful workflow is boosted trees, which produces
+a significantly higher average roc_auc than the following model. That roc_auc value
+of 0.988 is already quite high, indicating that the optimal boosted tree model 
+can identify a large proportion of true fraud cases without inflating the false
+positive rate.
 
 ## Next Steps
 
