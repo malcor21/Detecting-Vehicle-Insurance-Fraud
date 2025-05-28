@@ -18,7 +18,7 @@ registerDoMC(10)
 load(here("data/fraud_fold_upsample.rda"))
 
 # load preprocessing/recipe ----
-load(here("recipes/recipe_basic.rda"))
+load(here("recipes/recipe_rf_normal.rda"))
 
 
 # EN Model ----
@@ -33,7 +33,7 @@ en_spec <-
 en_wflow <- 
   workflow() |>
   add_model(en_spec) |>
-  add_recipe(recipe_basic)
+  add_recipe(recipe_rf_normal)
 
 # hyperparameter tuning values ----
 

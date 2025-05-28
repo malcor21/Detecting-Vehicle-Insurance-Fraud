@@ -18,7 +18,7 @@ registerDoMC(10)
 load(here("data/fraud_fold_upsample.rda"))
 
 # load preprocessing/recipe ----
-load(here("recipes/recipe_basic_tree.rda"))
+load(here("recipes/recipe_rf.rda"))
 
 
 # BT Model ----
@@ -38,7 +38,7 @@ bt_spec <- boost_tree(
 bt_wflow <- 
   workflow() |>
   add_model(bt_spec) |>
-  add_recipe(recipe_basic_tree)
+  add_recipe(recipe_rf)
 
 # hyperparameter tuning values ----
 
