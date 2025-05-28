@@ -75,6 +75,15 @@ recipe_rf <- recipe(fraud_found_p ~ ., data = fraud_training) |>
   step_nzv(all_numeric_predictors()) |>
   step_normalize(all_numeric_predictors())
 
+#non tree version
+
+recipe_rf_normal <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
+  step_select(all_of(!!(var_keep)), fraud_found_p, skip = TRUE) |> 
+  step_other(all_nominal_predictors(), threshold = 0.05) |>
+  step_dummy(all_nominal_predictors(), one_hot = TRUE) |>
+  step_nzv(all_numeric_predictors()) |>
+  step_normalize(all_numeric_predictors())
+
 # check recipe
 recipe_rf |> 
   prep() |> 
@@ -82,4 +91,4 @@ recipe_rf |>
 
 # write/save recipe
 save(recipe_rf, file = here("recipes/recipe_rf.rda"))
-
+save(recipe_rf_normal, file = here("recipes/recipe_rf_normal.rda"))
