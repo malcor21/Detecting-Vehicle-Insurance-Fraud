@@ -26,6 +26,11 @@ Our final project will utilize the “Vehicle Insurance Claim Fraud Detection”
 - [`recipes`](recipes): contains recipes used for variable selection and building models
 - [`results`](results): results of the model tuning 
 
+### Scripts
+
+- 20nty6ix_executive_summary.qmd': file for creating the executive report
+- '20nty6ix_final_report.qmd': file for creating the final report
+
 ## Contact Information
 
 This project was completed for a Northwestern University course on the Data
