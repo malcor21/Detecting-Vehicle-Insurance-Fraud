@@ -27,8 +27,6 @@ reference-location: margin
 citation-location: margin 
 ---
 
-::: {.callout-tip icon=false}
-
 ```{r}
 #| label: load-packages-data
 #| echo: false
@@ -41,6 +39,7 @@ library(here)
 load(here("results/initial_results_table.rda"))
 ```
 
+::: {.callout-tip icon=false}
 
 ## Github Repo Link
 
@@ -50,6 +49,11 @@ load(here("results/initial_results_table.rda"))
 
 ## Analysis Plan
 
+The initial split uses an 80-20 ratio, where 80% of the data is dedicated towards training related tasks and the remaining 20% is saved for model testing. We then use repeated v-fold cross validation to generate unique resamples of the training data used for feature engineering (such as variable selection) and model tuning in both the initial and refined model phases. The final model will be fitted using the entire training dataset.
+
+In the initial phase, we are planning to assess the performance of the following model types: Baseline, SVM, MARS, Neural Network, Ensemble, Boosted Tree, Random Forest, Elastic Net, and K-Nearest Neighbors. Fitting these model types will require the use of several unique but similar recipes, which will be further refined during the refinement phase. To evaluate the performance of our models, we have chosen to use Area Under the Receiver Operating Characteristic Curve (ROC AUC) as our metric.
+
+As of the writing of this memo, we have completed the data tidying and data spending steps. (This includes upsampling and downsampling.) Additionally, we have conducted a basic exploratory data analysis on the training set to inform our feature engineering. We are currently working on tuning the model types we have chosen for our initial models phase. In this memo, we will proceed to present our initial tuning results for the baseline (null) model, boosted tree models, Elastic Net models and K-nearest neighbor models. Additionally, we have started some more advanced feature engineering steps, such as random forest variable selection.
 
 ## Initial Model Fitting Results
 
@@ -68,10 +72,29 @@ significant margin, suggesting that predictive model has been useful for the Ora
 fraud dataset. 
 
 The most powerful workflow is boosted trees, which produces
-a significantly higher average roc_auc than the following model. That roc_auc value
+a significantly higher average ROC AUC than the following models. That ROC AUC value
 of 0.988 is already quite high, indicating that the optimal boosted tree model 
 can identify a large proportion of true fraud cases without inflating the false
-positive rate.
+positive rate at this stage of the modeling process.
+
+![Performance of initial fraud models](../../figures/initial_autoplot.jpg){#fig-initial-autoplot}
+
+@fig-initial-autoplot suggests that the boosted trees workflow, while demonstrating a wide performance range, produces the best models of the four tested methods. Nearest neighbor models are below their boosted trees peers but consistently serviceable, with roc_auc values around 0.94; it might be useful to integrate k-nearest neighbors models into the ensemble workflow. The elastic net models are less competitive with boosted trees but could also be incorporated as ensemble candidates.
+
+![Boosted trees workflow tuning](../../figures/bt_tuned_autoplot.jpg){#fig-bt-tuned-autoplot}
+
+Our boosted trees workflow tuned 4 standard hyperparameters: the minimum observations per node, the number of tested variables at each node (`mtry`), the number of trees, and the learn rate. @fig-bt-tuned-autoplot above shows the impact of each tuned parameter on model performance in terms of ROC AUC; we anticipate this information will guide our future refinement approach. 
+
+Node size seemed to have little impact on predictive power, with the models using two minimum observations performing best by a small margin. The number of selected predictors per node, meanwhile, increased predictive power at a decreasing rate on the tested range. Though the gains from `mtry` are likely exhausted, we might seek to slightly extend our range during future tuning. The number of trees also seemed to have diminishing returns past a low value, 575 trees, for most models. Finally, increasing the learn rate strictly improved performance, so it might be valuable to search higher values in the future.
+
 
 ## Next Steps
 
+As per the general timeline we provided at the end of our last memo, our next steps are as follows:
+
+1. Finish tuning/fitting the model types we selected for our initial phase (this includes both additional feature engineering and tuning the model types we have not yet tuned)
+2. Select models for refinement stage
+3. Additional Feature Engineering
+4. Tuning models for refinement stage
+5. Training and Analysis of Final Model
+6. Write up of Final Report and Executive Summary

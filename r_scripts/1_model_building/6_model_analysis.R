@@ -28,15 +28,18 @@ initial_results <-
     bt = bt_tuned
   )
 
-# combined autoplot
-initial_results %>% 
+# initial autoplot
+initial_autoplot <- initial_results %>% 
   autoplot(metric = "roc_auc") +
   labs(
-    y = "Roc_auc",
+    y = "ROC AUC",
     color = "Model",
     title = "Fraud Models Ranked, by Workflow"
   ) +
   guides(shape = "none")
+
+# saving initial autoplot
+ggsave(initial_autoplot, filename = here("figures/initial_autoplot.jpg"))
 
 # initial results table
 initial_results_table <- initial_results %>% 
@@ -53,7 +56,7 @@ initial_results_table <- initial_results %>%
     `mean_roc_auc` = mean,
     `num_models` = n
   ) %>% 
-  relocate(mode, mean_roc_auc, std_err)
+  relocate(model, mean_roc_auc, std_err)
 
 # saving initial results table ----
 save(initial_results_table, file = here("results/initial_results_table.rda"))
@@ -73,9 +76,12 @@ nn_tuned %>%
 # peaks at 5
 
 # bt tuning results ----
-bt_tuned %>% 
+bt_tuned_autoplot <- bt_tuned %>% 
   autoplot(metric = "roc_auc")
 # learn_rate: strictly improves performance
 # trees: generally improves performance ,though diminishing past 575
 # min_n: smaller (2) is ideal
 # mtry: strictly improves performance, but diminishing returns towardend
+
+# saving bt tuned autoplot
+ggsave(bt_tuned_autoplot, filename = here("figures/bt_tuned_autoplot.jpg"))
