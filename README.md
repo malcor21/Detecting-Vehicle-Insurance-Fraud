@@ -22,6 +22,9 @@ Our final project will utilize the “Vehicle Insurance Claim Fraud Detection”
 - [`data`](data): contains original insurance claim and splitting objects
 - [`figures`](figures): contains plots displayed in the memos and final report
 - [`memos`](memos): contains the project memos detailing earlier parts of the project
+- [`r_scripts`](r_scripts): R scripts working through the initial steps, model building and revisions
+- [`recipes`](recipes): contains recipes used for variable selection and building models
+- [`results`](results): results of the model tuning 
 
 ## Contact Information
 
