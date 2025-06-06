@@ -66,7 +66,7 @@ tune_svm_rbf <- svm_rbf_wflow |>
   tune_grid(
     resamples = fraud_fold_upsample,
     grid = svm_rbf_grid,
-    control = control_grid(save_workflow = TRUE),
+    control = stacks::control_stack_grid(),
     metrics = metric_set(roc_auc)
   )
 
