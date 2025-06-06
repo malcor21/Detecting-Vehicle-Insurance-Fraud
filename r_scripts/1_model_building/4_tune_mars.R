@@ -34,6 +34,9 @@ mars_wflow <- workflow() |>
   add_recipe(recipe_rf_linear)
 
 # hyperparameter tuning values ----
+# check ranges for hyperparameters
+# hardhat::extract_parameter_set_dials(mars_spec)
+
 model_params <- extract_parameter_set_dials(mars_spec) |> 
   update(
     num_terms = num_terms(c(1,5)),
@@ -60,7 +63,7 @@ tic("MARS") # start clock
 
 set.seed(1234)
 
-tune_mars <- mars_wflow |> 
+mars_tune <- mars_wflow |> 
   tune_grid(
     resamples = fraud_fold_upsample,
     grid = mars_grid,
@@ -82,7 +85,7 @@ tictoc_mars <- tibble(
 
 # write out results (fitted/trained workflows & runtime info) ----
 save(
-  tune_mars, 
+  mars_tune, 
   tictoc_mars,
-  file = here("results/tune_mars.rda")
+  file = here("results/mars_tune.rda")
 )

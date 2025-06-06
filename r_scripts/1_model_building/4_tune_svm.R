@@ -35,7 +35,7 @@ svm_rbf_wflow <-
 # hyperparameter tuning values ----
 
 # check ranges for hyperparameters
-hardhat::extract_parameter_set_dials(svm_rbf_spec)
+# hardhat::extract_parameter_set_dials(svm_rbf_spec)
 
 # set hyperparameter ranges
 model_params <- extract_parameter_set_dials(svm_rbf_spec) |> 
@@ -62,7 +62,7 @@ keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
 tic.clearlog() # clear log
 tic("SVM RBF") # start clock
 
-tune_svm_rbf <- svm_rbf_wflow |> 
+svm_rbf_tune <- svm_rbf_wflow |> 
   tune_grid(
     resamples = fraud_fold_upsample,
     grid = svm_rbf_grid,
@@ -84,7 +84,7 @@ tictoc_svm_rbf <- tibble(
 
 # write out results (fitted/trained workflows & runtime info) ----
 save(
-  tune_svm_rbf, 
+  svm_rbf_tune, 
   tictoc_svm_rbf,
   file = here("results/svm_rbf_tune.rda")
 )
