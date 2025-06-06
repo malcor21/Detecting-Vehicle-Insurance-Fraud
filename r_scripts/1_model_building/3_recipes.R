@@ -68,21 +68,40 @@ setdiff(important_vars_clean, names(fraud_training))
 # variables to keep
 var_keep <- intersect(important_vars_clean, names(fraud_training))
 
-recipe_rf <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
+# tree version (rf, bt. Can also use for baseline) ----
+recipe_rf_tree <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
+  step_select(all_of(!!(var_keep)), fraud_found_p, skip = TRUE) |> 
+  step_other(all_nominal_predictors(), threshold = 0.05) |>
+  step_dummy(all_nominal_predictors(), one_hot = TRUE) |>
+  step_nzv(all_numeric_predictors())
+
+# linear version (en, mars) ----
+recipe_rf_linear <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
+  step_select(all_of(!!(var_keep)), fraud_found_p, skip = TRUE) |> 
+  step_other(all_nominal_predictors(), threshold = 0.05) |>
+  step_dummy(all_nominal_predictors(), one_hot = TRUE) |> 
+  step_interact(~ all_numeric_predictors()*all_numeric_predictors()) |> 
+  step_nzv(all_predictors()) |>  
+  step_normalize(all_predictors()) |>  
+  step_pca(all_numeric_predictors(), num_comp = tune())
+
+# knn version (knn) ----
+recipe_rf_knn <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
   step_select(all_of(!!(var_keep)), fraud_found_p, skip = TRUE) |> 
   step_other(all_nominal_predictors(), threshold = 0.05) |>
   step_dummy(all_nominal_predictors(), one_hot = TRUE) |>
   step_nzv(all_numeric_predictors()) |>
   step_normalize(all_numeric_predictors())
 
-#non tree version
-
-recipe_rf_normal <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
+# all-steps version (svm, mlp/neural) ----
+recipe_rf_all <- recipe(fraud_found_p ~ ., data = fraud_training) |> 
   step_select(all_of(!!(var_keep)), fraud_found_p, skip = TRUE) |> 
   step_other(all_nominal_predictors(), threshold = 0.05) |>
-  step_dummy(all_nominal_predictors(), one_hot = TRUE) |>
-  step_nzv(all_numeric_predictors()) |>
-  step_normalize(all_numeric_predictors())
+  step_dummy(all_nominal_predictors(), one_hot = TRUE) |> 
+  step_nzv(all_predictors()) |>  
+  step_normalize(all_predictors()) |>  
+  step_pca(all_numeric_predictors(), num_comp = tune()) |> 
+  step_normalize(all_predictors())
 
 # check recipe
 recipe_rf |> 
@@ -90,5 +109,7 @@ recipe_rf |>
   bake(new_data = NULL)
 
 # write/save recipe
-save(recipe_rf, file = here("recipes/recipe_rf.rda"))
-save(recipe_rf_normal, file = here("recipes/recipe_rf_normal.rda"))
+save(recipe_rf_tree, file = here("recipes/recipe_rf_tree.rda"))
+save(recipe_rf_linear, file = here("recipes/recipe_rf_linear.rda"))
+save(recipe_rf_knn, file = here("recipes/recipe_rf_knn.rda"))
+save(recipe_rf_all, file = here("recipes/recipe_rf_all.rda"))
