@@ -103,8 +103,12 @@ recipe_rf_all <- recipe(fraud_found_p ~ ., data = fraud_training) |>
   step_pca(all_numeric_predictors(), num_comp = tune()) |> 
   step_normalize(all_predictors())
 
-# check recipe
-recipe_rf |> 
+# check recipes
+recipe_rf_tree |> 
+  prep() |> 
+  bake(new_data = NULL)
+
+recipe_rf_knn |> 
   prep() |> 
   bake(new_data = NULL)
 
