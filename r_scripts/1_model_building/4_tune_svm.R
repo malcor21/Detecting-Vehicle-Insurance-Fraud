@@ -17,6 +17,8 @@ load(here("data/fraud_fold_upsample.rda"))
 # load preprocessing/recipe ----
 load(here("recipes/recipe_rf_all.rda"))
 
+# SVM RBF model ----
+
 # model specifications ----
 svm_rbf_spec <-
   svm_rbf(

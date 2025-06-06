@@ -20,6 +20,8 @@ load(here("data/fraud_fold_upsample.rda"))
 # load preprocessing/recipe ----
 load(here("recipes/recipe_rf_all.rda"))
 
+# NN model ----
+
 # model specifications ----
 nn_spec <- 
   mlp(

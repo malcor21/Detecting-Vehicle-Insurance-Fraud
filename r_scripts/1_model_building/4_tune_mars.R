@@ -20,6 +20,8 @@ load(here("data/fraud_fold_upsample.rda"))
 # load preprocessing/recipe ----
 load(here("recipes/recipe_rf_linear.rda"))
 
+# MARS model ----
+
 # model specifications ----
 mars_spec <- mars(
   mode = "classification",
