@@ -69,7 +69,8 @@ bt_tuned <-
   tune_grid(
     fraud_fold_upsample, 
     grid = bt_grid, 
-    control = control_grid(save_workflow = TRUE)
+    control = stacks::control_stack_grid(),
+    metrics = metric_set(roc_auc)
   )
 
 toc(log = TRUE)
