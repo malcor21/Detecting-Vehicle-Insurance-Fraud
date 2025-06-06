@@ -27,30 +27,41 @@ svm_rbf_spec <-
   set_mode('classification')
 
 # define workflows ----
-workflow() |> 
+svm_rbf_wflow <- 
+  workflow() |> 
   add_model(svm_rbf_spec) |> 
   add_recipe(recipe_rf_all)
 
 # hyperparameter tuning values ----
+
 # check ranges for hyperparameters
 hardhat::extract_parameter_set_dials(svm_rbf_spec)
 
 # set hyperparameter ranges
-
-grid_params <- extract_parameter_set_dials(svm_rbf_spec) |> 
+model_params <- extract_parameter_set_dials(svm_rbf_spec) |> 
   update(
     cost = cost(),
     rbf_sigma = rbf_sigma()
   )
 
+recipe_params <- extract_parameter_set_dials(recipe_rf_all) |> 
+  update(
+    num_comp = num_comp(c(2,10))
+  )
+
+grid_params <- model_params |> 
+  bind_rows(recipe_params)
+
 # define grid
 svm_rbf_grid <- grid_space_filling(grid_params, size = 50)
 
 # fit workflow/model ----
+keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
+
+# tune/fit workflow/model ----
 tic.clearlog() # clear log
 tic("SVM RBF") # start clock
 
-# tuning code in here
 tune_svm_rbf <- svm_rbf_wflow |> 
   tune_grid(
     resamples = fraud_fold_upsample,
