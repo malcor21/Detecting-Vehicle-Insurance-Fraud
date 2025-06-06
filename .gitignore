@@ -36,4 +36,5 @@
 # if all datasets are too large then use data/*.csv (only ignores CSVs)
 # if you have other file types then use appropriate extension data/*.rds
 # Terminal code to find files that are too large
-# find . -size +100M | sed 's|^\./||g' | cat >> .gitignore; awk '!NF || !seen[$0]++' .gitignore
+# find . -size +100M | sed 's|^\./||g' | cat >> .gitignore; awk '!NF || !seen[$0]++' .gitignoreresults/bt_tune.rda
+.git/objects/fa/db3c906285b13369f43627109bb2e9a7b23f4b
