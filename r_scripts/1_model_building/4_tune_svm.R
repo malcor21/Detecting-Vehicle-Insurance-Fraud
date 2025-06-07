@@ -55,7 +55,7 @@ grid_params <- model_params |>
   bind_rows(recipe_params)
 
 # define grid
-svm_rbf_grid <- grid_space_filling(grid_params, size = 50)
+svm_rbf_grid <- grid_space_filling(grid_params, size = 200)
 
 # fit workflow/model ----
 keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)

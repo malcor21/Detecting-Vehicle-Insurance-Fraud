@@ -63,7 +63,7 @@ keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
 tic.clearlog() # clear log
 tic("MARS") # start clock
 
-set.seed(1234)
+set.seed(12346)
 
 mars_tune <- mars_wflow |> 
   tune_grid(
