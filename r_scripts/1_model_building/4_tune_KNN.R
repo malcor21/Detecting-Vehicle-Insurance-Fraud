@@ -55,7 +55,7 @@ set.seed(1003)
 tic.clearlog() # clear log
 tic("KNN") # start clock
 
-nn_tuned <- 
+knn_tune <- 
   nn_wflow |> 
   tune_grid(
     fraud_fold_upsample, 
@@ -78,7 +78,7 @@ tictoc_nn <- tibble(
 
 # write out results (fitted/trained workflows) ----
 
-save(nn_tuned,
+save(knn_tune,
      tictoc_nn, 
      file = here("results/knn_tune.rda")
 )
