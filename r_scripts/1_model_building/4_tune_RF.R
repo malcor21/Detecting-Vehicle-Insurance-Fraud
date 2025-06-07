@@ -50,7 +50,7 @@ rf_grid <- grid_regular(rf_params, levels = 5)
 keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
 
 # set seed
-set.seed(1053)
+set.seed(105318)
 
 # tune workflows/models ----
 tic.clearlog() # clear log
@@ -83,3 +83,4 @@ save(rf_tune,
      tictoc_rf, 
      file = here("results/rf_tune.rda")
 )
+
