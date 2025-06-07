@@ -18,7 +18,7 @@ registerDoMC(10)
 load(here("data/fraud_fold_upsample.rda"))
 
 # load preprocessing/recipe ----
-load(here("recipes/recipe_rf_normal.rda"))
+load(here("recipes/recipe_rf_linear.rda"))
 
 
 # EN Model ----
@@ -33,7 +33,7 @@ en_spec <-
 en_wflow <- 
   workflow() |>
   add_model(en_spec) |>
-  add_recipe(recipe_rf_normal)
+  add_recipe(recipe_rf_linear)
 
 # hyperparameter tuning values ----
 
@@ -46,8 +46,16 @@ en_params <- hardhat::extract_parameter_set_dials(en_spec) |>
          mixture = mixture(c(0, 1))
   ) 
 
+recipe_params <- extract_parameter_set_dials(recipe_rf_linear) |> 
+  update(
+    num_comp = num_comp(c(2,10))
+  )
+
+grid_params <- en_params |> 
+  bind_rows(recipe_params)
+
 # build tuning grid
-en_grid <- grid_regular(en_params, levels = c(penalty = 10, mixture = 20))
+en_grid <- grid_regular(grid_params, levels = c(penalty = 8, mixture = 8, num_comp = 4))
 
 # fit workflows/models ----
 keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)

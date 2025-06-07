@@ -18,7 +18,7 @@ registerDoMC(10)
 load(here("data/fraud_fold_upsample.rda"))
 
 # load preprocessing/recipe ----
-load(here("recipes/recipe_rf.rda"))
+load(here("recipes/recipe_rf_knn.rda"))
 
 
 # NN Model ----
@@ -32,7 +32,7 @@ nn_spec <- nearest_neighbor(neighbors = tune()) |>
 nn_wflow <- 
   workflow() |>
   add_model(nn_spec) |>
-  add_recipe(recipe_rf)
+  add_recipe(recipe_rf_knn)
 
 # hyperparameter tuning values ----
 

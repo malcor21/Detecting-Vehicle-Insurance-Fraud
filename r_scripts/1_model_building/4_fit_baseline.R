@@ -18,7 +18,7 @@ registerDoMC(10)
 load(here("data/fraud_fold_upsample.rda"))
 
 # load preprocessing/recipe ----
-load(here("recipes/recipe_rf_normal.rda"))
+load(here("recipes/recipe_rf_tree.rda"))
 
 
 # Null Model ----
@@ -33,7 +33,7 @@ null_spec <-
 null_wflow <- 
   workflow() |>
   add_model(null_spec) |>
-  add_recipe(recipe_rf_normal)
+  add_recipe(recipe_rf_tree)
 
 # fit workflows/models ----
 keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
