@@ -26,8 +26,8 @@ for (path in paths){
 
 # Create data stack ----
 data_stack <- stacks() |>
-  add_candidates(bt_tune) |>
-  add_candidates(en_tune) |>
+  add_candidates(bt_tuned) |>
+  add_candidates(en_tuned) |>
   add_candidates(knn_tune) |>
   add_candidates(rf_tune) |>
   add_candidates(mars_tune) |>
