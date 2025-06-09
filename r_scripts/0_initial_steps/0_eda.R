@@ -74,6 +74,10 @@ fraud_eda |>
 # fraud has different rep numbers: more mid numbers, far fewer low numbers; while non-fraud is more or less constant
 # can't really explain this intuitively - why would the rep matter?
 
+table(fraud_eda$rep_number, fraud_eda$fraud_found_p)
+306/25
+281/39
+
 ## fault ----
 table(fraud_eda$fault, fraud_eda$fraud_found_p)
 
@@ -186,4 +190,61 @@ fraud_eda |>
   geom_bar()
 
 table(fraud_eda$age_of_vehicle, fraud_eda$fraud_found_p)
-Prob no need to re-otherize
+# Prob no need to re-otherize
+
+## Thinking about steps ----
+load(here("data/fraud_upsample.rda"))
+
+fraud_upsample |> 
+  nrow()/5
+
+# policy type
+table(fraud_upsample$policy_type, fraud_upsample$fraud_found_p)
+(129+135)/1895.4  
+# sport collision is already its own column i guess
+
+# fraud upsample
+table(fraud_upsample$number_of_suppliments, fraud_upsample$fraud_found_p)
+1207/422
+975/233
+1760/513
+3184/1183
+# let's combine non and 1 to 2
+
+# past # claims
+table(fraud_upsample$past_number_of_claims, fraud_upsample$fraud_found_p)
+1645/591
+2504/688
+963/196
+2014/876
+# no reason to combine
+
+# address change
+table(fraud_upsample$address_change_claim, fraud_upsample$fraud_found_p)
+(88+22)/1895.4 # not otherized, but close. Maybe set lower threshold here?
+(95+157)/1895.4
+
+# day of week
+table(fraud_upsample$day_of_week, fraud_upsample$fraud_found_p)
+1119/419
+1162/441
+923/332
+799/289
+1026/323
+1084/282
+1013/265
+# tues and wed are nearly the same, so combine
+# fri and mon are nearly the same, so combine
+# sun and thurs are nearly the same, so combine
+
+# rep
+table(fraud_upsample$rep_number, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+   names_from = Var2, 
+   values_from = Freq,
+   names_prefix = "fraud_"
+   ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
