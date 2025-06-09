@@ -1,4 +1,4 @@
-# L03 Variable Selection ----
+# Final Project ----
 # Variable selection using random forest (refinement)
 
 # Load package(s) ----

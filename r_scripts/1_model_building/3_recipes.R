@@ -1,4 +1,5 @@
-# Data cleaning
+# Final Project ----
+# Create recipes for tuning and fitting ----
 
 # Load package(s)
 library(tidymodels)
