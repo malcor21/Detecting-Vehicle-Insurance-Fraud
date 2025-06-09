@@ -31,8 +31,8 @@ recipe_basic <- recipe(fraud_found_p ~., data = fraud_upsample) |>
   ) |> 
   step_mutate(
     month = factor(if_else(
-      month == factor(if_else(month %in% c("Apr", "Aug", "Feb", "Mar", "Sep"), "high_fraud_month", "low_fraud_month"))
-    ))
+      month %in% c("Apr", "Aug", "Feb", "Mar", "Sep"), "high_fraud_month", "low_fraud_month")
+      )
   ) |> 
   step_mutate(
     make = factor(case_when(
