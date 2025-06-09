@@ -55,6 +55,55 @@ fraud_eda <- fraud_training |>
 fraud_eda |> 
   skimr::skim_without_charts()
 
+## examining month ----
+table(fraud_upsample$month, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+    names_from = Var2, 
+    values_from = Freq,
+    names_prefix = "fraud_"
+  ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
+
+## examining make ----
+table(fraud_upsample$make, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+    names_from = Var2, 
+    names_prefix = "fraud_"
+  ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
+
+## examining age_of_vehicle ----
+table(fraud_upsample$age_of_vehicle, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+    names_from = Var2, 
+    values_from = Freq,
+    names_prefix = "fraud_"
+  ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
+# young is way different - maybe don't otherize
+
+## examining numbmer_of_cars ----
+table(fraud_upsample$number_of_cars, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+    names_from = Var2, 
+    values_from = Freq,
+    names_prefix = "fraud_"
+  ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
+# combine 3/4 and 5/8 and more than 8
+
 ## examining age ----
 fraud_eda |> 
   ggplot(aes(fraud_found_p, age)) +
@@ -64,6 +113,18 @@ fraud_eda |>
   ggplot(aes(x = age, color = fraud_found_p)) +
   geom_density()
  # doesn't really seem that different, not sure what would be useful here
+
+## driver_rating ----
+table(fraud_upsample$driver_rating, fraud_upsample$fraud_found_p) |> 
+  as.data.frame() |>
+  pivot_wider(
+    names_from = Var2, 
+    values_from = Freq,
+    names_prefix = "fraud_"
+  ) |> 
+  mutate(
+    ratio = fraud_0 / fraud_1
+  )
 
 ## rep_number ----
 unique(fraud_eda$rep_number)
@@ -190,6 +251,8 @@ fraud_eda |>
   geom_bar()
 
 table(fraud_eda$age_of_vehicle, fraud_eda$fraud_found_p)
+48/6
+80/11
 # Prob no need to re-otherize
 
 ## Thinking about steps ----
