@@ -97,6 +97,11 @@ autoplot(bt_tuned)
 # min_n: seems to decrease roc auc. search smaller range (2, 20)
 # learn rate: increasing helps a lot. Extend range past default
 
+bt_tuned |> 
+  collect_metrics() |> 
+  arrange(desc(mean)) |> 
+  view()
+
 # saving bt tuned autoplot
 ggsave(bt_tuned_autoplot, filename = here("figures/bt_tuned_autoplot.jpg"))
 

@@ -55,7 +55,7 @@ bt_params <- hardhat::extract_parameter_set_dials(bt_spec) |>
     )
 
 # build tuning grid
-bt_grid <- grid_space_filling(bt_params, size = 50)
+bt_grid <- grid_space_filling(bt_params, size = 150)
 
 # set seed
 set.seed(6452)
