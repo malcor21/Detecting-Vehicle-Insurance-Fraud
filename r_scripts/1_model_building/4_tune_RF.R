@@ -6,13 +6,10 @@ library(here)
 library(tidyverse)
 library(tidymodels)
 library(tictoc)
-library(doMC)
+library(doParallel)
 
 # resolve conflicts
 tidymodels_prefer()
-
-# parallel processing ----
-registerDoMC(10)
 
 # load resamples ----
 load(here("data/fraud_fold_upsample.rda"))
@@ -52,6 +49,13 @@ keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
 # set seed
 set.seed(105318)
 
+# parallel processing ----
+num_cores <- parallel::detectCores(logical = FALSE)
+
+# creating cluster object
+cl <- makePSOCKcluster(num_cores - 2)
+registerDoParallel(cl)
+
 # tune workflows/models ----
 tic.clearlog() # clear log
 tic("RF") # start clock
@@ -66,6 +70,9 @@ rf_tune <-
   )
 
 toc(log = TRUE)
+
+# ending cluster object
+stopCluster(cl)
 
 # Extract runtime info
 time_log <- tic.log(format = FALSE)
