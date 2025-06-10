@@ -13,6 +13,7 @@ tidymodels_prefer()
 
 # load data ----
 load(here("data/fraud_upsample.rda"))
+load(here("data/fraud_training.rda"))
 
 # create resamples/folds ----
 set.seed(25)
@@ -21,7 +22,7 @@ rf_folds <- fraud_upsample |>
   vfold_cv(v = 5, repeats = 3, strata = fraud_found_p)
 
 # basic recipe ----
-recipe_basic <- recipe(fraud_found_p ~., data = fraud_upsample) |>
+recipe_basic <- recipe(fraud_found_p ~., data = fraud_training) |>
   step_rm(policy_number, year) |>
   step_mutate(
     week_of_month = factor(if_else(week_of_month == 4 | week_of_month == 5, "4_or_5", "1_2_or_3"))
@@ -49,9 +50,9 @@ recipe_basic <- recipe(fraud_found_p ~., data = fraud_upsample) |>
   step_nzv(all_numeric_predictors())
 
 # check recipe
-recipe_basic |> 
-  prep() |> 
-  bake(new_data = NULL)
+#recipe_basic |> 
+#  prep() |> 
+#  bake(new_data = NULL)
 
 # model specifications ----
 rf_mod <- 
