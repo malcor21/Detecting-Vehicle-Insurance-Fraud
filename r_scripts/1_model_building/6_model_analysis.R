@@ -92,10 +92,10 @@ bt_tuned_autoplot <- bt_tuned %>%
   autoplot(metric = "roc_auc")
 
 autoplot(bt_tuned)
-# learn_rate: strictly improves performance
-# trees: generally improves performance ,though diminishing past 575
-# min_n: smaller (2) is ideal
-# mtry: strictly improves performance, but diminishing returns toward end
+# trees: increases ROC AUC towards max (2000), though diminishing returns. search (600, 2400)
+# mtry: increases roc_auc, but diminishing past 5 or so. Test (5, 15) maybe
+# min_n: seems to decrease roc auc. search smaller range (2, 20)
+# learn rate: increasing helps a lot. Extend range past default
 
 # saving bt tuned autoplot
 ggsave(bt_tuned_autoplot, filename = here("figures/bt_tuned_autoplot.jpg"))
