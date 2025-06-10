@@ -12,6 +12,7 @@ library(doParallel)
 tidymodels_prefer()
 
 # load data ----
+load(here("data/fraud_training.rda"))
 load(here("data/fraud_upsample.rda"))
 
 # create resamples/folds ----
@@ -21,7 +22,7 @@ rf_folds <- fraud_upsample |>
   vfold_cv(v = 5, repeats = 3, strata = fraud_found_p)
 
 # basic recipe ----
-recipe_basic <- recipe(fraud_found_p ~., data = fraud_upsample) |>
+recipe_basic <- recipe(fraud_found_p ~., data = fraud_training) |>
   step_rm(policy_number, year) |>
   step_novel(all_nominal_predictors(), new_level = ".new_unseen") |>
   step_other(all_nominal_predictors(), threshold = 0.05) |>
