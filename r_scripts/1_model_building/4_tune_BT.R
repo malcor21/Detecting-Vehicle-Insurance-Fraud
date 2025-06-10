@@ -6,13 +6,14 @@ library(tidyverse)
 library(tidymodels)
 library(tictoc)
 library(here)
-library(doMC)
+library(future)
 
 # Handle conflicts
 tidymodels_prefer()
 
 # parallel processing ----
-registerDoMC(10)
+num_cores <- parallel::detectCores(logical= TRUE)
+plan(multisession, workers = num_cores - 2)
 
 # load resamples ----
 load(here("data/fraud_fold_upsample.rda"))
@@ -91,4 +92,3 @@ save(bt_tuned,
      tictoc_bt, 
      file = here("results/bt_tune.rda")
 )
-
