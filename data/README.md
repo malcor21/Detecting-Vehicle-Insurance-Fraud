@@ -17,7 +17,7 @@ Our final project will utilize the “Vehicle Insurance Claim Fraud Detection”
 - `fraud_oracle.rda`: Original unaltered dataset
 - `fraud_fold.rda`: Folded dataset without upsampling
 - `fraud_fold_upsample.rda`: Training dataset with v-cross folding, 5 folds, 3 repeats, upsampled to have a 3 to 1 ratio of not fraud to fraud.
-
+- `fraud_fold_upsample_refined.rda`: Upsampled training resampled for model refinement
 
 
 
