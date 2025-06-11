@@ -9,7 +9,7 @@ library(tictoc)
 library(doMC)
 
 # parallel processing ----
-registerDoMC(10)
+registerDoMC(8)
 
 # load resamples ----
 load(here("data/fraud_fold_upsample_refined.rda"))
@@ -48,14 +48,14 @@ model_params <- extract_parameter_set_dials(svm_rbf_spec) |>
 
 recipe_params <- extract_parameter_set_dials(recipe_rf_all_refined) |> 
   update(
-    num_comp = num_comp(c(8,12))
+    num_comp = num_comp(c(8,10))
   )
 
 grid_params <- model_params |> 
   bind_rows(recipe_params)
 
 # define grid
-svm_rbf_grid <- grid_space_filling(grid_params, size = 200)
+svm_rbf_grid <- grid_space_filling(grid_params, size = 150)
 
 # fit workflow/model ----
 keep_pred <- control_resamples(save_pred = FALSE, save_workflow = TRUE)
