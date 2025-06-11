@@ -19,7 +19,9 @@ load(here("results/model_stack_refined.rda"))
 # Assess trained ensemble model
 
 fraud_predict <- fraud_testing |>
-  bind_cols(predict(model_stack_refined, fraud_testing))
+  bind_cols(predict(model_stack_refined, fraud_testing, type = "prob")) |>
+  select(fraud_found_p, .pred_0) |>
+  roc_auc(fraud_found_p, .pred_0)
 
 member_predict <- fraud_testing |>
   select(fraud_found_p) |>
@@ -27,7 +29,8 @@ member_predict <- fraud_testing |>
     predict(
       model_stack_refined,
       fraud_testing,
-      members = TRUE
+      members = TRUE,
+      type = "prob"
     )
   ) |>
   rename("ensemble" = .pred_class)
