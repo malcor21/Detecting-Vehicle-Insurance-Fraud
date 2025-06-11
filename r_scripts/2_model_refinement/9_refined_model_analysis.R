@@ -21,7 +21,7 @@ for (path in paths){
 }
 
 load(here("results/stack_blend_refined.rda"))
-load(here("results/model_stack.rda"))
+load(here("results/model_stack_refined.rda"))
 
 # initial results ----# can add future tuning objects to this or create new objects
 initial_results <-
