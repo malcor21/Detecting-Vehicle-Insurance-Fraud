@@ -37,6 +37,6 @@ This project was completed for a Northwestern University course on the Data
 Science Minor track of the Program in Statistics. The creators of this project
 can be contacted at:
 
-- Andrew Ladhani
+- Andrew Ladhani, andrewladhani2027@u.northwestern.edu
 - Reed Malcolm, reedmalcolm2025@u.northwestern.edu
 - William Xie, williamxie2025@u.northwestern.edu
