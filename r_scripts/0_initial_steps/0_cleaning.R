@@ -17,7 +17,9 @@ fraud_oracle %>%
   skimr::skim_without_charts()
 
 fraud_oracle %>% 
+  select(age, age_of_policy_holder) |> 
   view()
+
 
 fraud_oracle <- fraud_oracle %>% 
   filter(age != 0)

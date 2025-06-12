@@ -48,7 +48,7 @@ knn_appx_predict <- fraud_testing |>
 # evaluate prediction ----
 accuracy(knn_appx_predict, truth = fraud_found_p, estimate = .pred_class)
 
-conf_mat(knn_appx_predict, truth = fraud_found_p, estimate = .pred_class)
+conf_mat(knn_appx_predict, roc_auc(two_class_example, truth, Class1))
 
 # prob predict function
 knn_appx_predict_prob <- predict(knn_appx_fit, new_data = fraud_testing, type = "prob")
@@ -57,7 +57,7 @@ knn_appx_predict_prob <-
   bind_cols(knn_appx_predict) |> 
   bind_cols(knn_appx_predict_prob)
 
-roc_curve(knn_appx_predict_prob, fraud_found_p, .pred_1) |> 
+roc_curve(knn_appx_predict_prob, fraud_found_p, .pred_0) |> 
   autoplot()
 
-roc_auc(knn_appx_predict_prob, fraud_found_p, .pred_1)
+roc_auc(knn_appx_predict_prob, fraud_found_p, .pred_0)
