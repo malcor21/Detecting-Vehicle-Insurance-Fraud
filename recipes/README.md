@@ -6,7 +6,6 @@ This folder contains the recipes used to preprocess before the models were fitte
 
 - `recipe_basic_tree.rda`: Basic recipe for initial tree models
 - `recipe_basic.rda`: Basic recipe used for initial models
-- `recipe_knn_appx.rda`: No variable selection recipe used for knn appendix model
 - `recipe_rf_all.rda`: all-steps model (svm, neural network) recipe with rf variable selection
 - `recipe_rf_knn.rda`: knn model recipe with rf variable selection
 - `recipe_rf_linear.rda`: linear model recipe with rf variable selection
