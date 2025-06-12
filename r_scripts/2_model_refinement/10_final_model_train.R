@@ -18,10 +18,12 @@ load(here("results/model_stack_refined.rda"))
 
 # Assess trained ensemble model
 
-fraud_predict <- fraud_testing |>
+fraud_testing |>
   bind_cols(predict(model_stack_refined, fraud_testing, type = "prob")) |>
   select(fraud_found_p, .pred_0) |>
   roc_auc(fraud_found_p, .pred_0)
+
+
 
 member_predict <- fraud_testing |>
   select(fraud_found_p) |>
@@ -33,7 +35,7 @@ member_predict <- fraud_testing |>
       type = "prob"
     )
   ) |>
-  rename("ensemble" = .pred_class)
+  rename("ensemble" = .pred_0)
 
 member_predict |>
   pivot_longer(
@@ -46,7 +48,19 @@ member_predict |>
   ) |>
   summarize(roc_auc = roc_auc_vec(fraud_found_p, pred),
             .by = members) |>
-  arrange(desc(roc_auc))
+  arrange(desc(roc_auc)) |>
+  filter(roc_auc > 0.5)
+
+# regular predicitons 
+
+preds <- fraud_testing |>
+  bind_cols(predict(model_stack_refined, fraud_testing)) |>
+  select(fraud_found_p, .pred_class)
 
 
+preds |>
+  accuracy(fraud_found_p, .pred_class)
+
+preds |>
+  conf_mat(fraud_found_p, .pred_class)
 
