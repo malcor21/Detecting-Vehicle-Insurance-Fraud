@@ -37,6 +37,7 @@ ggsave(fraud_dist, filename = here("figures/fraud_dist.jpg"))
 
 # loading data 
 load(here("data/fraud_training.rda"))
+load(here("data/fraud_upsample.rda"))
 
 # splitting part off
 fraud_training |> 
@@ -72,11 +73,24 @@ table(fraud_upsample$make, fraud_upsample$fraud_found_p) |>
   as.data.frame() |>
   pivot_wider(
     names_from = Var2, 
+    values_from = Freq,
     names_prefix = "fraud_"
   ) |> 
   mutate(
     ratio = fraud_0 / fraud_1
   )
+
+fraud_make_eda <- fraud_upsample |> 
+  ggplot(aes(y = make, fill = fraud_found_p)) +
+  geom_bar() +
+  labs(
+    y = "Make of vehicle",
+    x = NULL,
+    title = "Fraud incidence by vehicle make",
+    fill = "Fraud"
+  )
+
+ggsave(fraud_make_eda, filename = here("figures/fraud_make_eda.jpg"))
 
 ## examining age_of_vehicle ----
 table(fraud_upsample$age_of_vehicle, fraud_upsample$fraud_found_p) |> 
@@ -246,9 +260,21 @@ table(fraud_eda$vehicle_price, fraud_eda$fraud_found_p)
 # no need to change otherization
 
 ## age of vehicle ----
-fraud_eda |> 
+vehicle_age_eda <- fraud_eda |> 
+  mutate(
+    Fraud = fraud_found_p,
+    age_of_vehicle = factor(age_of_vehicle, levels = c("new", "2 years", "3 years", "4 years", "5 years", "6 years", "7 years", "more than 7"))
+  ) |> 
   ggplot(aes(x = age_of_vehicle, fill = fraud_found_p)) +
-  geom_bar()
+  geom_bar() +
+  labs(
+    x = "Age of vehicle",
+    y = NULL,
+    title = "Fraud incidence by vehicle age",
+    fill = "Fraud"
+  )
+
+ggsave(vehicle_age_eda, filename = here("figures/vehicle_age_eda.jpg"))
 
 table(fraud_eda$age_of_vehicle, fraud_eda$fraud_found_p)
 48/6
