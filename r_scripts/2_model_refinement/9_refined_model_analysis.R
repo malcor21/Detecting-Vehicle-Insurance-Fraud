@@ -33,7 +33,7 @@ refined_results <-
   )
 
 refined_runtimes <- tictoc_rf |> 
-  bind_rows(tictoc_bt_refined, tictoc_knn, tictoc_svm_rbf)
+  bind_rows(tictoc_bt_refined, tictoc_nn, tictoc_svm_rbf)
 
 # refined autoplot
 refined_autoplot <- refined_results %>% 
