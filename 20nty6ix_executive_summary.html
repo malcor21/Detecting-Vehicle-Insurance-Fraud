@@ -23,40 +23,6 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-{ counter-reset: source-line 0; }
-pre.numberSource code > span
-{ position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-{ content: counter(source-line);
-position: relative; left: -1em; text-align: right; vertical-align: baseline;
-border: none; display: inline-block;
--webkit-touch-callout: none; -webkit-user-select: none;
--khtml-user-select: none; -moz-user-select: none;
--ms-user-select: none; user-select: none;
-padding: 0 4px; width: 4em;
-}
-pre.numberSource { margin-left: 3em; padding-left: 4px; }
-div.sourceCode
-{ }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -3101,6 +3067,16 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#refined-model-tuning" id="toc-refined-model-tuning" class="nav-link" data-scroll-target="#refined-model-tuning">Refined Model Tuning</a></li>
   </ul></li>
+  <li><a href="#final-model-analysis" id="toc-final-model-analysis" class="nav-link" data-scroll-target="#final-model-analysis">Final Model Analysis</a>
+  <ul>
+  <li><a href="#final-model-performance" id="toc-final-model-performance" class="nav-link" data-scroll-target="#final-model-performance">Final Model Performance</a></li>
+  <li><a href="#final-model-members" id="toc-final-model-members" class="nav-link" data-scroll-target="#final-model-members">Final Model Members</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul>
+  <li><a href="#final-thoughts" id="toc-final-thoughts" class="nav-link" data-scroll-target="#final-thoughts">Final thoughts:</a></li>
+  <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future directions:</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -3163,7 +3139,7 @@ Github Repo Link
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup> Shivam Bansal (2022), <a href="https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection">Vehicle Insurance Claim Fraud Detection</a></p></div></div></section>
 <section id="data-overview" class="level2">
 <h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
-<p>The Oracle insurance fraud dataset was imported in fairly clean condition, with minimal missignness.</p>
+<p>The Oracle insurance fraud dataset was imported in fairly clean condition, with minimal missingness.</p>
 <div id="fig-fraud-dist" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fraud-dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3182,15 +3158,15 @@ Figure 1: Fraud incidence across insurance claims
 <h3 class="anchored" data-anchor-id="initial-setup">Initial Setup</h3>
 <p>To predict insurance fraud incidence, we first conducted downsampling and upsampling as mentioned above, splitting the Oracle dataset to ensure unbiased modeling. We used resampling methods to generate robust estimates for nine machine learning models:</p>
 <ol type="1">
-<li><p>Null A baseline model which always predicts the most common classification outcome in the training data.</p></li>
-<li><p>Random Forest This model builds a series of decision trees using a randomly chosen subset of the data and chooses random predictors along which classification outcomes are chosen.</p></li>
-<li><p>Boosted Tree The boosted trees model begins with a base prediction and utilizes a set of sequential decision trees to modify and update the final prediction.</p></li>
-<li><p>Nearest Neighbors This model makes predictions for a new observation based on the outcome for a predetermined number of closest observations in the training set.</p></li>
-<li><p>Support Vector Machine (SVM) This model plots points within a space and determines the best possible boundary by which observations with two distinct outcomes, fraud or nonfraud, can be separated.</p></li>
-<li><p>Neural Network/MLP This model, inspired by the structure of the human brain, uses a series of neuron-like layers to generate predictions.</p></li>
-<li><p>Elastic Net (Penalized Logistic Regression) A traditional linear model that introduces which penalizes variables that are not useful for prediction.ween a linear measure and squared measure of the sum of the coefficients in the base linear model</p></li>
-<li><p>Multivariate Adaptive Regression Splines (MARS) This model type builds a set of piecewise linear functions to approximate a relationship within data.</p></li>
-<li><p>Ensemble Combines the predictions of many different models by assigning relative weights to the prediction outcomes for each model.</p></li>
+<li><p>Null: A baseline model which always predicts the most common classification outcome in the training data.</p></li>
+<li><p>Random Forest: This model builds a series of decision trees using a randomly chosen subset of the data and chooses random predictors along which classification outcomes are chosen.</p></li>
+<li><p>Boosted Tree: The boosted trees model begins with a base prediction and utilizes a set of sequential decision trees to modify and update the final prediction.</p></li>
+<li><p>Nearest Neighbors: This model makes predictions for a new observation based on the outcome for a predetermined number of closest observations in the training set.</p></li>
+<li><p>Support Vector Machine (SVM): This model plots points within a space and determines the best possible boundary by which observations with two distinct outcomes, fraud or nonfraud, can be separated.</p></li>
+<li><p>Neural Network/MLP: This model, inspired by the structure of the human brain, uses a series of neuron-like layers to generate predictions.</p></li>
+<li><p>Elastic Net (Penalized Logistic Regression): A traditional linear model that introduces which penalizes variables that are not useful for prediction.ween a linear measure and squared measure of the sum of the coefficients in the base linear model</p></li>
+<li><p>Multivariate Adaptive Regression Splines (MARS): This model type builds a set of piecewise linear functions to approximate a relationship within data.</p></li>
+<li><p>Ensemble: Combines the predictions of many different models by assigning relative weights to the prediction outcomes for each model.</p></li>
 </ol>
 </section>
 <section id="performance-metric" class="level3">
@@ -3295,9 +3271,8 @@ Table 1: Performance and runtimes for each model type
 </div>
 <p><a href="#tbl-performance" class="quarto-xref">Table 1</a> displays that the random forest model performed best overall, although the boosted tree models were reasonably close to this model. The models that did the best on this step also took the longest to run, with the tree models completing in hours while the others took minutes.</p>
 <p>We used this initial model building step to inform tuning during the refinement phase. For example, the k-nearest neighbors model performed best when using about 5 nearby data points to predict fraud.</p>
-<p>We also found our ensemble to perform nearly perfectly, scoring a 0.99 roc_auc. From this performance, the ensemble model appears very promising. We also would expect it to be more resilient to testing data dissimilarity to training data since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning.</p>
+<p>We also found our ensemble to perform nearly perfectly, scoring a 0.99 roc_auc. From this performance, the ensemble model appears very promising. We also would expect it to be more resilient to other data since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(stack_blend, <span class="at">type =</span> <span class="st">&quot;weights&quot;</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-ensemble-1-build" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -3311,7 +3286,7 @@ Figure 2: Ensemble Model Components
 </div>
 </div>
 </div>
-<p><a href="#fig-ensemble-1-build" class="quarto-xref">Figure 2</a> displays that the model is actually composed mainly of the SVM model, which is very surprising. While the tree models do make up much of the remaining components, this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models, that tree models can’t replicate. Whatever this is, it makes sense to select SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree and Random Forest for progression to the second phase of the project.</p>
+<p><a href="#fig-ensemble-1-build" class="quarto-xref">Figure 2</a> displays that the model is actually composed mainly of the SVM model, which is very surprising. While the tree models do make up much of the remaining components, this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models that tree models can’t replicate. Whatever this is, it makes sense to select SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree and Random Forest for progression to the second phase of the project.</p>
 <p>To summarize the findings from the tuning and ensemble analyses:</p>
 <ul>
 <li>The tree based models will be tuned in the next step, but big returns in Roc_Auc are not expected given their strong performance.</li>
@@ -3389,7 +3364,6 @@ Table 2: Performance and runtimes for each model type, revised
 <p><a href="#tbl-performance-2" class="quarto-xref">Table 2</a> displays that overall, the highest roc_auc again belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were again reasonably close to this model. Next highest was nearest neighbor, with SVM again being lowest. However, this model increased in performance enormously, improving around 0.05 while the others improved by tiny margins.</p>
 <p>We again analyzed model tuning at this stage. The random forest model, for instance, saw only very small changes in roc_auc across our tuning ranges, indicating that it was performing strongly. The same held for the boosted trees model, while the support vector machines model could have been tuned more narrowly still.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(stack_blend_refined)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-ensemble-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -3405,7 +3379,6 @@ Figure 3: Ensemble Model Tuning roc_auc
 </div>
 <p><a href="#fig-ensemble-2" class="quarto-xref">Figure 3</a> shows another strong ensemble performance, with nearly a 1.0 Roc Auc. Due to the general resiliency and adaptability of ensemble models, off of this estimate, we selected it to be our final model. It shows similar performance to RF and BT, but we expect the inclusion of other models to help accomodate for outliers better. The ensemble model was fit and then analyzed in the next section.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(stack_blend_refined, <span class="at">type =</span> <span class="st">&quot;weights&quot;</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-ensemble-2-build" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -3421,6 +3394,169 @@ Figure 4: Ensemble Model Components Refined
 </div>
 <p><a href="#fig-ensemble-2-build" class="quarto-xref">Figure 4</a> shows a heavy increase in RF inclusion in our refinement stage ensemble model. This is more in line with what we expect, as the random forest is our best model. Every model type is still included, justifying our choice of moving all four to the refined model stage of the project.</p>
 <p>Since the roc_auc across the board was very high, we didn’t see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.</p>
+</section>
+</section>
+<section id="final-model-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="final-model-analysis">Final Model Analysis</h2>
+<section id="final-model-performance" class="level3">
+<h3 class="anchored" data-anchor-id="final-model-performance">Final Model Performance</h3>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[23:38:58] WARNING: src/learner.cc:553: 
+  If you are loading a serialized model (like pickle in Python, RDS in R) generated by
+  older XGBoost, please export the model by calling `Booster.save_model` from that version
+  first, then load it back in current version. See:
+
+    https://xgboost.readthedocs.io/en/latest/tutorials/saving_model.html
+
+  for more details about differences between saving model and serializing.</code></pre>
+</div>
+<div id="tbl-final-roc-auc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-roc-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Final Ensemble Model ROC AUC
+</figcaption>
+<div aria-describedby="tbl-final-roc-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">roc_auc</td>
+<td style="text-align: right;">0.7843634</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In line with our previous model analyses during the initial and refinement phases of the project, we started by assessing the ROC AUC of the final model. <a href="#tbl-final-roc-auc" class="quarto-xref">Table 3</a> displays our model’s performance on the testing set using this metric. With an ROC AUC of about 0.784 (from the approximate ROC AUC of 0.99 achieved in the refinement model analysis step), there is a significant performance drop off in the ensemble model’s ability to correctly distinguish between cases of fraud and non-fraud from the refinement phase. Clearly, there is some level of overfitting occurring in our model building process.</p>
+<div class="cell">
+<div id="tbl-final-acc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Final Ensemble Model Accuracy
+</figcaption>
+<div aria-describedby="tbl-final-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">accuracy</td>
+<td style="text-align: right;">0.899134</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-final-acc" class="quarto-xref">Table 4</a> shows the accuracy of our model on the testing set. Despite its poor ROC AUC, the model still maintains a relatively high accuracy level - it makes correct predictions approximately 89.9% of the time. While this sounds impressive, it is relatively expected given the severe imbalance in our dataset. Since the majority of observations are not cases of fraud, the null baseline model can achieve an even higher accuracy simply by predicting the majority class in every instance. In tandem with an ROC AUC of 0.784, the final ensemble model only has a very moderate ability to correctly distinguish between cases of fraud and non-fraud.</p>
+<div id="tbl-final-conf-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-conf-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Final Ensemble Model Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-final-conf-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stdout">
+<pre><code>          Truth
+Prediction    0    1
+         0 1754  158
+         1   40   11</code></pre>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#tbl-final-conf-matrix" class="quarto-xref">Table 5</a> displays the distribution of final model predictions . It reflects the earlier observations made about the model’s performance; namely that it achieves a high accuracy primarily via its ability to correctly identify the vast majority of non-fraud cases. While it did correctly predict 11 cases of fraud, this accounts for about 6.5% of all fraud cases that were present in the testing data.</p>
+</section>
+<section id="final-model-members" class="level3">
+<h3 class="anchored" data-anchor-id="final-model-members">Final Model Members</h3>
+<div class="cell">
+<div id="tbl-final-members" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-members-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Final Ensemble Model Member Model Performance (ROC AUC)
+</figcaption>
+<div aria-describedby="tbl-final-members-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">ROC AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">RF 1</td>
+<td style="text-align: right;">0.7930676</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RF 2</td>
+<td style="text-align: right;">0.7921936</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RF 3</td>
+<td style="text-align: right;">0.7898815</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensemble</td>
+<td style="text-align: right;">0.7843634</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BT</td>
+<td style="text-align: right;">0.7252099</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SVM RBF</td>
+<td style="text-align: right;">0.5954431</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KNN</td>
+<td style="text-align: right;">0.5764514</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-final-members" class="quarto-xref">Table 6</a> shows how each of the member models which made up our final ensemble model individually performed on the testing set. Surprisingly, several of the random forest models marginally outperformed the ensemble model. This implies that we may have been better off choosing the best performing pure Random Forest model as our final model instead.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<section id="final-thoughts" class="level3">
+<h3 class="anchored" data-anchor-id="final-thoughts">Final thoughts:</h3>
+<ul>
+<li><p>The best individual models in every case were tree-based models. This indicates that the adaptability of these models and ability to fit data was more relevant than the linear model ability to extrapolate in predicting.</p></li>
+<li><p>All models showed slight improvements from the first phase to refinement. However, other than SVM, this was fairly minimal.</p></li>
+<li><p>There was clearly overfitting in order to have a drop off of 0.99 to 0.78 roc_auc.</p></li>
+<li><p>It is unclear whether this is something that we did wrong through sampling, variable selection and general tuning, or some issue inherent to the sampling that cannot be avoided due to the very lopsided target variable.</p></li>
+</ul>
+<p>Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud, despite the generally acceptable accuracy of the models.</p>
+</section>
+<section id="future-directions" class="level3">
+<h3 class="anchored" data-anchor-id="future-directions">Future directions:</h3>
+<ul>
+<li><p>If the problem is truly just difficult, try to find more predictors with a more expansive dataset in order to improve model prediction abilities.</p></li>
+<li><p>Consult somebody knowledgeable about insurance fraud for insight into which predictors could actually be of use. We don’t have the industry specific knowledge that could focus future iterations of this project.</p></li>
+</ul>
 </section>
 </section>
 

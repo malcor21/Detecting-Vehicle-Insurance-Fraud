@@ -18,6 +18,7 @@ format:
     embed-resources: true
     code-fold: false
     link-external-newwindow: true
+    echo: false
 
 execute:
   warning: false
@@ -37,6 +38,7 @@ library(here)
 library(tidymodels)
 library(stacks)
 
+
 # loading objects
 load(here("results/bt_tune.rda"))
 load(here("results/rf_tune.rda"))
@@ -46,6 +48,9 @@ load(here("results/rf_tune_refined.rda"))
 load(here("results/svm_rbf_tune_refined.rda"))
 load(here("results/stack_blend.rda"))
 load(here("results/stack_blend_refined.rda"))
+load(here("results/model_stack_refined.rda"))
+
+load(here("data/fraud_testing.rda"))
 
 ```
 
@@ -77,7 +82,7 @@ refining steps, to forecast fraud.
 ## Data Overview 
 
 The Oracle insurance fraud dataset was imported in fairly clean condition, with minimal
-missignness.
+missingness.
 
 ![Fraud incidence across insurance claims](figures/fraud_dist.jpg){#fig-fraud-dist}
 
@@ -95,32 +100,32 @@ as mentioned above, splitting the Oracle dataset to ensure unbiased modeling. We
 used resampling methods to generate robust estimates for nine machine learning
 models:
 
-1. Null
+1. Null:
 A baseline model which always predicts the most common classification outcome in the training data.
 
-2. Random Forest
+2. Random Forest:
 This model builds a series of decision trees using a randomly chosen subset of the data and chooses random predictors along which classification outcomes are chosen. 
 
-3. Boosted Tree
+3. Boosted Tree:
 The boosted trees model begins with a base prediction and utilizes a set of sequential decision trees to modify and update the final prediction. 
 
-4. Nearest Neighbors
+4. Nearest Neighbors:
 This model makes predictions for a new observation based on the outcome for a predetermined number of closest observations in the training set. 
 
-5. Support Vector Machine (SVM)
+5. Support Vector Machine (SVM):
 This model plots points within a space and determines the best possible boundary by which observations with two distinct outcomes, fraud or nonfraud, can be separated. 
 
-6. Neural Network/MLP
+6. Neural Network/MLP:
 This model, inspired by the structure of the human brain, uses a series of neuron-like
 layers to generate predictions.
 
-7. Elastic Net (Penalized Logistic Regression)
+7. Elastic Net (Penalized Logistic Regression):
 A traditional linear model that introduces which penalizes variables that are not useful for prediction.ween a linear measure and squared measure of the sum of the coefficients in the base linear model
 
-8. Multivariate Adaptive Regression Splines (MARS)
+8. Multivariate Adaptive Regression Splines (MARS):
 This model type builds a set of piecewise linear functions to approximate a relationship within data.
 
-9. Ensemble 
+9. Ensemble:
 Combines the predictions of many different models by assigning relative weights to the prediction outcomes for each model. 
 
 ### Performance Metric
@@ -170,8 +175,8 @@ about 5 nearby data points to predict fraud.
 
 We also found our ensemble to perform nearly perfectly, scoring a 0.99 roc_auc.
 From this performance, the ensemble model appears very promising. 
-We also would expect it to be more resilient to testing data dissimilarity to training
-data since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning. 
+We also would expect it to be more resilient to other data 
+since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning. 
 
 ```{r}
 #| label: fig-ensemble-1-build
@@ -183,7 +188,7 @@ autoplot(stack_blend, type = "weights")
 
 @fig-ensemble-1-build displays that the model is actually composed mainly of the SVM model, 
 which is very surprising. While the tree models do make up much of the remaining components,
-this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models, that tree models can't replicate. Whatever this is, it makes sense to select
+this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models that tree models can't replicate. Whatever this is, it makes sense to select
 SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree 
 and Random Forest for progression to the second phase of the project. 
 
@@ -259,3 +264,121 @@ Every model type is still included, justifying our choice of moving all four to 
 
 Since the roc_auc across the board was very high, we didn't see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.
 
+## Final Model Analysis
+
+### Final Model Performance
+
+```{r}
+#| label: tbl-final-roc-auc
+#| tbl-cap: "Final Ensemble Model ROC AUC"
+#| warning: FALSE
+#| message: FALSE
+
+fraud_testing |>
+  bind_cols(predict(model_stack_refined, fraud_testing, type = "prob")) |>
+  select(fraud_found_p, .pred_0) |>
+  roc_auc(fraud_found_p, .pred_0) |> 
+  select(".metric", ".estimate") |> 
+  knitr::kable(col.names = c("Metric", "Value"))
+```
+
+In line with our previous model analyses during the initial and refinement phases of the project, 
+we started by assessing the ROC AUC of the final model. @tbl-final-roc-auc displays our model’s 
+performance on the testing set using this metric. With an ROC AUC of about 0.784 
+(from the approximate ROC AUC of 0.99 achieved in the refinement model analysis step),
+there is a significant performance drop off in the ensemble model’s ability to correctly 
+distinguish between cases of fraud and non-fraud from the refinement phase. Clearly, 
+there is some level of overfitting occurring in our model building process.
+
+```{r}
+#| label: tbl-final-acc
+#| tbl-cap: "Final Ensemble Model Accuracy"
+
+preds <- fraud_testing |>
+  bind_cols(predict(model_stack_refined, fraud_testing)) |>
+  select(fraud_found_p, .pred_class)
+
+preds |>
+  accuracy(fraud_found_p, .pred_class) |> 
+  select(".metric", ".estimate") |> 
+  knitr::kable(col.names = c("Metric", "Value"))
+```
+
+@tbl-final-acc shows the accuracy of our model on the testing set. Despite its poor ROC AUC, the model still maintains a relatively high accuracy level - it makes correct predictions approximately 89.9% of the time. While this sounds impressive, it is relatively expected given the severe imbalance in our dataset. Since the majority of observations are not cases of fraud, the null baseline model can achieve an even higher accuracy simply by predicting the majority class in every instance. In tandem with an ROC AUC of 0.784, the final ensemble model only has a very moderate ability to correctly distinguish between cases of fraud and non-fraud. 
+
+```{r}
+#| label: tbl-final-conf-matrix
+#| tbl-cap: "Final Ensemble Model Confusion Matrix"
+
+preds |>
+  conf_mat(fraud_found_p, .pred_class)
+```
+
+@tbl-final-conf-matrix displays the distribution of final model predictions
+. It reflects the earlier observations made about the model’s performance; namely that it achieves
+a high accuracy primarily via its ability to correctly identify the vast majority of non-fraud cases.
+While it did correctly predict 11 cases of fraud, this accounts for about 6.5% of all
+fraud cases that were present in the testing data. 
+
+### Final Model Members
+```{r}
+#| label: tbl-final-members
+#| tbl-cap: "Final Ensemble Model Member Model Performance (ROC AUC)"
+member_predict <- fraud_testing |>
+  select(fraud_found_p) |>
+  bind_cols(
+    predict(
+      model_stack_refined,
+      fraud_testing,
+      members = TRUE,
+      type = "prob"
+    )
+  ) |>
+  rename("ensemble" = .pred_0)
+
+member_predict |>
+  pivot_longer(
+    cols = -fraud_found_p,
+    names_to = "members",
+    values_to = "pred"
+  ) |>
+  mutate(
+    pred = as.numeric(pred),
+    members = recode(members,
+                     ".pred_0_rf_tune_refined_1_002" = "RF 1",
+                     ".pred_0_rf_tune_refined_1_022" = "RF 2",
+                     ".pred_0_rf_tune_refined_1_012" = "RF 3",
+                     "ensemble" = "Ensemble",
+                     ".pred_0_bt_tuned_refined_1_114" = "BT",
+                     ".pred_0_svm_rbf_tune_refined_1_44" = "SVM RBF",
+                     ".pred_0_knn_tune_refined_1_01" = "KNN")
+  ) |>
+  summarize(roc_auc = roc_auc_vec(fraud_found_p, pred),
+            .by = members) |>
+  arrange(desc(roc_auc)) |>
+  filter(roc_auc > 0.5) |> 
+  knitr::kable(col.names = c("Model", "ROC AUC"))
+```
+
+
+@tbl-final-members shows how each of the member models which made up our final ensemble model individually performed on the testing set. Surprisingly, several of the random forest models marginally outperformed the ensemble model. This implies that we may have been better off choosing the best performing pure Random Forest model as our final model instead.
+
+## Conclusion
+
+### Final thoughts:
+
+- The best individual models in every case were tree-based models. This indicates that the adaptability of these models and ability to fit data was more relevant than the linear model ability to extrapolate in predicting.
+
+- All models showed slight improvements from the first phase to refinement. However, other than SVM, this was fairly minimal.
+
+- There was clearly overfitting in order to have a drop off of 0.99 to 0.78 roc_auc.
+
+- It is unclear whether this is something that we did wrong through sampling, variable selection and general tuning, or some issue inherent to the sampling that cannot be avoided due to the very lopsided target variable.
+
+Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud, despite the generally acceptable accuracy of the models.
+
+### Future directions: 
+
+- If the problem is truly just difficult, try to find more predictors with a more expansive dataset in order to improve model prediction abilities. 
+
+- Consult somebody knowledgeable about insurance fraud for insight into which predictors could actually be of use. We don’t have the industry specific knowledge that could focus future iterations of this project.
