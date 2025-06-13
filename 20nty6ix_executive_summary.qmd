@@ -229,41 +229,12 @@ refined_results_table |>
 
 ```
 
-@tbl-performance-2 displays that overall, the highest roc_auc again belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were again reasonably close to this model. Next highest was nearest neighbor, with SVM again being lowest. Howver, this model increased in performance enormously, improving around 0.05 while the others improved by tiny margins.
+@tbl-performance-2 displays that overall, the highest roc_auc again belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were again reasonably close to this model. Next highest was nearest neighbor, with SVM again being lowest. However, this model increased in performance enormously, improving around 0.05 while the others improved by tiny margins.
 
-
-
-
-
-
-
-
-```{r}
-#| label: fig-rf2
-#| fig-cap: Tuning Accuracies for Refined Random Forest
-
-autoplot(rf_tune_refined, metric = "roc_auc")
-```
-
-@fig-rf2 shows very clear trends. Min_n is highest at 2 once again, with a clear drop in performance when this is raised, even though we tuned this over a smaller range closer to 2. The Trees seemed to make very little difference from 1000-3000, with 3000 technically winning by some insignificant margin. The number of variables randomly selected actually decreased performance after 13, while previously they raised it up to 10. It seems therefore that we found the sweet spot for this variable between 10 and 13, and that going in either direction out of this range worsened performance. Finding this range indicated very successful tuning.
-
-```{r}
-#| label: fig-bt2
-#| fig-cap: Tuning Accuracies for Boosted Tree
-
-autoplot(bt_tuned_refined, metric = "roc_auc")
-```
-
-@fig-bt2 is a little different this round due to using a space filling grid to save computation time. Again, randomly selected predictors was optimal around 10. This time, there was no clear trend in performance based on trees, with the best performing in the middle. However, the optimal learning rate was much higher this run. Additionally, min_n was still best at two. The small change in learning rate may have had to do with the revamped variable selection, but it didn't change overall performance all that much.
-
-```{r}
-#| label: fig-svm-2
-#| fig-cap: Tuning Accuracies for Nearest Neighbors
-
-autoplot(svm_rbf_tune_refined, metric = "roc_auc")
-```
-
-@fig-svm-2 shows random trends in cost and components, while RBF sigma seems to increase all the way up to 0. This indicates that RBF sigma is best at 0, which is what was selected in the eventual ensemble model..
+We again analyzed model tuning at this stage. The random forest model, for instance,
+saw only very small changes in roc_auc across our tuning ranges, indicating that
+it was performing strongly. The same held for the boosted trees model, while the
+support vector machines model could have been tuned more narrowly still.
 
 ```{r}
 #| label: fig-ensemble-2
@@ -282,6 +253,9 @@ autoplot(stack_blend_refined)
 autoplot(stack_blend_refined, type = "weights") 
 ```
 
-@fig-ensemble-2-build shows a heavy increase in RF inclusion in this model. This is more in line with what we expect, as this is our best model. Every model type is still included, justifying our choice of moving all four to the refined model stage of the project. 
+@fig-ensemble-2-build shows a heavy increase in RF inclusion in our refinement stage
+ensemble model. This is more in line with what we expect, as the random forest is our best model. 
+Every model type is still included, justifying our choice of moving all four to the refined model stage of the project. 
 
 Since the roc_auc across the board was very high, we didn't see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.
+
