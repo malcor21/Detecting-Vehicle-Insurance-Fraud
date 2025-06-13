@@ -64,4 +64,5 @@ initial_results_table |>
 
 ```
 
+@tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this mose. Next highest was nearest neighbor, before a substantial drop off to SVM.
 
