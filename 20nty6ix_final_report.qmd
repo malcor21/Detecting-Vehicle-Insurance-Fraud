@@ -51,6 +51,9 @@ load(here("results/rf_tune_refined.rda"))
 load(here("results/svm_rbf_tune_refined.rda"))
 load(here("results/stack_blend.rda"))
 load(here("results/stack_blend_refined.rda"))
+load(here("results/model_stack_refined.rda"))
+
+load(here("data/fraud_testing.rda"))
 
 ```
 
@@ -373,6 +376,121 @@ autoplot(stack_blend_refined, type = "weights")
 
 Since the roc_auc across the board was very high, we didn't see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.
 
+## Final Model Analysis
+
+### Final Model Performance
+
+```{r}
+#| label: tbl-final-roc-auc
+#| tbl-cap: "Final Ensemble Model ROC AUC"
+
+fraud_testing |>
+  bind_cols(predict(model_stack_refined, fraud_testing, type = "prob")) |>
+  select(fraud_found_p, .pred_0) |>
+  roc_auc(fraud_found_p, .pred_0) |> 
+  select(".metric", ".estimate") |> 
+  knitr::kable(col.names = c("Metric", "Value"))
+```
+
+
+In line with our previous model analyses during the initial and refinement phases of the project, we started by assessing the ROC AUC of the final model. @tbl-final-roc-auc displays our model’s performance on the testing set using this metric. With an ROC AUC of about 0.784 (from the approximate ROC AUC of 0.99 achieved in the refinement model analysis step), there is a significant performance drop off in the ensemble model’s ability to correctly distinguish between cases of fraud and non-fraud from the refinement phase. Clearly, there is some level of overfitting occurring in our model building process.
+
+```{r}
+#| label: tbl-final-acc
+#| tbl-cap: "Final Ensemble Model Accuracy"
+
+preds <- fraud_testing |>
+  bind_cols(predict(model_stack_refined, fraud_testing)) |>
+  select(fraud_found_p, .pred_class)
+
+preds |>
+  accuracy(fraud_found_p, .pred_class) |> 
+  select(".metric", ".estimate") |> 
+  knitr::kable(col.names = c("Metric", "Value"))
+```
+
+@tbl-final-acc shows the accuracy of our model on the testing set. Despite its poor ROC AUC, the model still maintains a relatively high accuracy level - it makes correct predictions approximately 89.9% of the time. While this sounds impressive, it is relatively expected given the severe imbalance in our dataset. Since the majority of observations are not cases of fraud, the null baseline model can achieve an even higher accuracy simply by predicting the majority class in every instance. In tandem with an ROC AUC of 0.784, the final ensemble model only has a very moderate ability to correctly distinguish between cases of fraud and non-fraud. 
+
+```{r}
+#| label: tbl-final-conf-matrix
+#| tbl-cap: "Final Ensemble Model Confusion Matrix"
+
+preds |>
+  conf_mat(fraud_found_p, .pred_class)
+```
+
+
+@tbl-final-conf-matrix displays the confusion matrix for the final model’s performance on the testing set. It reflects the earlier observations made about the model’s performance; namely that it achieves a high accuracy primarily via its ability to correctly identify the vast majority of non-fraud cases. While it did correctly predict 11 cases of fraud, this accounts for about 6.5% of all fraud cases that were present in the testing data. Its ability to correctly identify vehicle insurance fraud is minor at best.
+
+### Final Model Members
+```{r}
+#| label: tbl-final-members
+#| tbl-cap: "Final Ensemble Model Member Model Performance (ROC AUC)"
+member_predict <- fraud_testing |>
+  select(fraud_found_p) |>
+  bind_cols(
+    predict(
+      model_stack_refined,
+      fraud_testing,
+      members = TRUE,
+      type = "prob"
+    )
+  ) |>
+  rename("ensemble" = .pred_0)
+
+member_predict |>
+  pivot_longer(
+    cols = -fraud_found_p,
+    names_to = "members",
+    values_to = "pred"
+  ) |>
+  mutate(
+    pred = as.numeric(pred),
+    members = recode(members,
+                     ".pred_0_rf_tune_refined_1_002" = "RF 1",
+                     ".pred_0_rf_tune_refined_1_022" = "RF 2",
+                     ".pred_0_rf_tune_refined_1_012" = "RF 3",
+                     "ensemble" = "Ensemble",
+                     ".pred_0_bt_tuned_refined_1_114" = "BT",
+                     ".pred_0_svm_rbf_tune_refined_1_44" = "SVM RBF",
+                     ".pred_0_knn_tune_refined_1_01" = "KNN")
+  ) |>
+  summarize(roc_auc = roc_auc_vec(fraud_found_p, pred),
+            .by = members) |>
+  arrange(desc(roc_auc)) |>
+  filter(roc_auc > 0.5) |> 
+  knitr::kable(col.names = c("Model", "ROC AUC"))
+```
+
+
+@tbl-final-members shows how each of the member models which made up our final ensemble model individually performed on the testing set. Surprisingly, several of the random forest models marginally outperformed the ensemble model. By contrast, there were very significant performance drop offs for the other three models. This dip in performance was most extreme for the two non-tree models: KNN and SVM. While these models were not given significant weight, as shown by @fig-ensemble-2-build, their inclusion dragged down the performance of the ensemble model nonetheless. This implies that we may have been better off choosing the best performing pure Random Forest model as our final model instead.
+
+## Conclusion
+
+### Final thoughts:
+
+- The best individual models in every case were tree-based models. This indicates that the adaptability of these models and ability to fit data was more relevant than the linear model ability to extrapolate in predicting.
+
+- All models showed slight improvements from the first phase to refinement. However, other than SVM, this was fairly minimal.
+
+- There was clearly overfitting in order to have a drop off of 0.99 to 0.78 roc_auc.
+
+- It is unclear whether this is something that we did wrong through sampling, variable selection and general tuning, or some issue inherent to the sampling that cannot be avoided due to the very lopsided target variable.
+
+Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud, despite the generally acceptable accuracy of the models.
+
+### Future directions: 
+
+- Try to use only down or upsampling to see if that eliminates the issue. Also try to create models without sampling to see if that improves them.
+
+- Remove variable selection and try again. It is possible that this step resulted in selection too specific to the training data.
+
+- If the problem is truly just difficult, try to find more predictors with a more expansive dataset in order to improve model prediction abilities. 
+
+- Consult somebody knowledgeable about insurance fraud for insight into which predictors could actually be of use. We don’t have the industry specific knowledge that could focus future iterations of this project.
+
+
+Thanks for reading!
 
 ## Comment on Generative AI Use
 

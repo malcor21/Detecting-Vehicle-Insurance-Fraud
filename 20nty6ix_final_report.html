@@ -3076,6 +3076,16 @@ vertical-align: -.125em;
   <li><a href="#refined-feature-engineering" id="toc-refined-feature-engineering" class="nav-link" data-scroll-target="#refined-feature-engineering">Refined Feature Engineering</a></li>
   <li><a href="#refined-model-tuning" id="toc-refined-model-tuning" class="nav-link" data-scroll-target="#refined-model-tuning">Refined Model Tuning</a></li>
   </ul></li>
+  <li><a href="#final-model-analysis" id="toc-final-model-analysis" class="nav-link" data-scroll-target="#final-model-analysis">Final Model Analysis</a>
+  <ul>
+  <li><a href="#final-model-performance" id="toc-final-model-performance" class="nav-link" data-scroll-target="#final-model-performance">Final Model Performance</a></li>
+  <li><a href="#final-model-members" id="toc-final-model-members" class="nav-link" data-scroll-target="#final-model-members">Final Model Members</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul>
+  <li><a href="#final-thoughts" id="toc-final-thoughts" class="nav-link" data-scroll-target="#final-thoughts">Final thoughts:</a></li>
+  <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future directions:</a></li>
+  </ul></li>
   <li><a href="#comment-on-generative-ai-use" id="toc-comment-on-generative-ai-use" class="nav-link" data-scroll-target="#comment-on-generative-ai-use">Comment on Generative AI Use</a></li>
   <li><a href="#visual-appendix-exploratory-data-analysis" id="toc-visual-appendix-exploratory-data-analysis" class="nav-link" data-scroll-target="#visual-appendix-exploratory-data-analysis">Visual Appendix: Exploratory Data Analysis</a></li>
   <li><a href="#appendix-tuning-parameter-analysis" id="toc-appendix-tuning-parameter-analysis" class="nav-link" data-scroll-target="#appendix-tuning-parameter-analysis">Appendix: Tuning Parameter Analysis</a></li>
@@ -3654,6 +3664,162 @@ Figure 12: Ensemble Model Components Refined
 </div>
 <p><a href="#fig-ensemble-2-build" class="quarto-xref">Figure 12</a> shows a heavy increase in RF inclusion in this model. This is more in line with what we expect, as this is our best model. Every model type is still included, justifying our choice of moving all four to the refined model stage of the project.</p>
 <p>Since the roc_auc across the board was very high, we didn’t see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.</p>
+</section>
+</section>
+<section id="final-model-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="final-model-analysis">Final Model Analysis</h2>
+<section id="final-model-performance" class="level3">
+<h3 class="anchored" data-anchor-id="final-model-performance">Final Model Performance</h3>
+<div class="cell">
+<div id="tbl-final-roc-auc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-roc-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Final Ensemble Model ROC AUC
+</figcaption>
+<div aria-describedby="tbl-final-roc-auc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">roc_auc</td>
+<td style="text-align: right;">0.7843634</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In line with our previous model analyses during the initial and refinement phases of the project, we started by assessing the ROC AUC of the final model. <a href="#tbl-final-roc-auc" class="quarto-xref">Table 5</a> displays our model’s performance on the testing set using this metric. With an ROC AUC of about 0.784 (from the approximate ROC AUC of 0.99 achieved in the refinement model analysis step), there is a significant performance drop off in the ensemble model’s ability to correctly distinguish between cases of fraud and non-fraud from the refinement phase. Clearly, there is some level of overfitting occurring in our model building process.</p>
+<div class="cell">
+<div id="tbl-final-acc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Final Ensemble Model Accuracy
+</figcaption>
+<div aria-describedby="tbl-final-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">accuracy</td>
+<td style="text-align: right;">0.899134</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-final-acc" class="quarto-xref">Table 6</a> shows the accuracy of our model on the testing set. Despite its poor ROC AUC, the model still maintains a relatively high accuracy level - it makes correct predictions approximately 89.9% of the time. While this sounds impressive, it is relatively expected given the severe imbalance in our dataset. Since the majority of observations are not cases of fraud, the null baseline model can achieve an even higher accuracy simply by predicting the majority class in every instance. In tandem with an ROC AUC of 0.784, the final ensemble model only has a very moderate ability to correctly distinguish between cases of fraud and non-fraud.</p>
+<div id="tbl-final-conf-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-conf-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 7: Final Ensemble Model Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-final-conf-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-stdout">
+<pre><code>          Truth
+Prediction    0    1
+         0 1754  158
+         1   40   11</code></pre>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#tbl-final-conf-matrix" class="quarto-xref">Table 7</a> displays the confusion matrix for the final model’s performance on the testing set. It reflects the earlier observations made about the model’s performance; namely that it achieves a high accuracy primarily via its ability to correctly identify the vast majority of non-fraud cases. While it did correctly predict 11 cases of fraud, this accounts for about 6.5% of all fraud cases that were present in the testing data. Its ability to correctly identify vehicle insurance fraud is minor at best.</p>
+</section>
+<section id="final-model-members" class="level3">
+<h3 class="anchored" data-anchor-id="final-model-members">Final Model Members</h3>
+<div class="cell">
+<div id="tbl-final-members" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-final-members-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 8: Final Ensemble Model Member Model Performance (ROC AUC)
+</figcaption>
+<div aria-describedby="tbl-final-members-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">ROC AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">RF 1</td>
+<td style="text-align: right;">0.7930676</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RF 2</td>
+<td style="text-align: right;">0.7921936</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RF 3</td>
+<td style="text-align: right;">0.7898815</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ensemble</td>
+<td style="text-align: right;">0.7843634</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BT</td>
+<td style="text-align: right;">0.7252099</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SVM RBF</td>
+<td style="text-align: right;">0.5954431</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KNN</td>
+<td style="text-align: right;">0.5764514</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-final-members" class="quarto-xref">Table 8</a> shows how each of the member models which made up our final ensemble model individually performed on the testing set. Surprisingly, several of the random forest models marginally outperformed the ensemble model. By contrast, there were very significant performance drop offs for the other three models. This dip in performance was most extreme for the two non-tree models: KNN and SVM. While these models were not given significant weight, as shown by <a href="#fig-ensemble-2-build" class="quarto-xref">Figure 12</a>, their inclusion dragged down the performance of the ensemble model nonetheless. This implies that we may have been better off choosing the best performing pure Random Forest model as our final model instead.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<section id="final-thoughts" class="level3">
+<h3 class="anchored" data-anchor-id="final-thoughts">Final thoughts:</h3>
+<ul>
+<li><p>The best individual models in every case were tree-based models. This indicates that the adaptability of these models and ability to fit data was more relevant than the linear model ability to extrapolate in predicting.</p></li>
+<li><p>All models showed slight improvements from the first phase to refinement. However, other than SVM, this was fairly minimal.</p></li>
+<li><p>There was clearly overfitting in order to have a drop off of 0.99 to 0.78 roc_auc.</p></li>
+<li><p>It is unclear whether this is something that we did wrong through sampling, variable selection and general tuning, or some issue inherent to the sampling that cannot be avoided due to the very lopsided target variable.</p></li>
+</ul>
+<p>Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud, despite the generally acceptable accuracy of the models.</p>
+</section>
+<section id="future-directions" class="level3">
+<h3 class="anchored" data-anchor-id="future-directions">Future directions:</h3>
+<ul>
+<li><p>Try to use only down or upsampling to see if that eliminates the issue. Also try to create models without sampling to see if that improves them.</p></li>
+<li><p>Remove variable selection and try again. It is possible that this step resulted in selection too specific to the training data.</p></li>
+<li><p>If the problem is truly just difficult, try to find more predictors with a more expansive dataset in order to improve model prediction abilities.</p></li>
+<li><p>Consult somebody knowledgeable about insurance fraud for insight into which predictors could actually be of use. We don’t have the industry specific knowledge that could focus future iterations of this project.</p></li>
+</ul>
+<p>Thanks for reading!</p>
 </section>
 </section>
 <section id="comment-on-generative-ai-use" class="level2">
