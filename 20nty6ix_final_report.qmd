@@ -133,11 +133,17 @@ Again, Roc_Auc was used to compare models and assess the most optimal hyperparam
 load(here("results/initial_results_table.rda"))
 
 initial_results_table |>
+  rename(
+    "Model" = model,
+    "Mean Roc_Auc" = mean_roc_auc,
+    "Standard Error" = std_err,
+    "Number Of Models" = num_models
+  ) |>
   knitr::kable(digits = 4) 
 
 ```
 
-@tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this mose. Next highest was nearest neighbor, before a substantial drop off to SVM.
+@tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this model. Next highest was nearest neighbor, before a substantial drop off to SVM. Aside from KNN, the models that did the best on this step also took the longest to run, with the tree models completing in hours while the others took minutes.
 
 
 | Model Type          | Best Hyperparameters |
@@ -150,9 +156,9 @@ initial_results_table |>
 | SVM RBF              |        cost: 5.14 rbf sigma: 0.396 num_comp: 10                                            |
 | Neural Net           |        hidden_units: 10 penalty: 0.000 num_comp: 10                          |
 
-: Best Hyperparameters for Each Model Type (Drafted) {#tbl-draftedhypers .striped .hover}
+: Best Hyperparameters for Each Model Type (Drafted) {#tbl-1hypers .striped .hover}
 
-@tbl-draftedhypers displays the best hyperparameters for each model type. These will be explored further with figures.The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+@tbl-1hypers displays the best hyperparameters for each model type. These will be explored further with figures. The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
 
 ```{r}
 #| label: fig-bt1
@@ -192,6 +198,15 @@ autoplot(stack_blend, type = "weights")
 ```
 
 @fig-ensemble-1-build displays that the model is actually composed mainly of the SVM model, which is very surprising. While the tree models do make up much of the remaining components, this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models, that tree models can't replicate. Whatever this is, it makes sense to select SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree and Random Forest for progression to the second phase of the project. 
+
+To summarize the findings from the tuning and ensemble analyses:
+
+* The tree based models have been tuned fairly well, with the only top performances on the edges of tuning ranges exhibiting substantial diminishing returns. These ranges will be expanded further in the next step, but big returns in Roc_Auc are not expected.
+* KNN and SVM models appear to be tuned well.
+* The Ensemble model performs very well, and likely will be the final model selected at the next step. The high SVM inclusion was surprising but points to a need for a linear model to perform functions tree based models can't, like extrapolation.
+* All models that were used to generate it, KNN, SVM, RF and BT will be carried over.
+
+
 
 ## Comment on Generative AI Use
 
