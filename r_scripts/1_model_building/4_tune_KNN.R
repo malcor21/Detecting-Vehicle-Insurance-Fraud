@@ -69,7 +69,7 @@ toc(log = TRUE)
 # Extract runtime info
 time_log <- tic.log(format = FALSE)
 
-tictoc_nn <- tibble(
+tictoc_knn <- tibble(
   model = time_log[[1]]$msg,
   start_time = time_log[[1]]$tic,
   end_time = time_log[[1]]$toc,
@@ -79,6 +79,6 @@ tictoc_nn <- tibble(
 # write out results (fitted/trained workflows) ----
 
 save(knn_tune,
-     tictoc_nn, 
+     tictoc_knn, 
      file = here("results/knn_tune.rda")
 )
