@@ -23,8 +23,8 @@ for (path in paths){
 load(here("results/stack_blend_refined.rda"))
 load(here("results/model_stack_refined.rda"))
 
-# initial results ----# can add future tuning objects to this or create new objects
-initial_results <-
+# refined results ----# can add future tuning objects to this or create new objects
+refined_results <-
   as_workflow_set(
     knn = knn_tune_refined,
     bt = bt_tuned_refined,
@@ -32,8 +32,11 @@ initial_results <-
     rf = rf_tune_refined
   )
 
-# initial autoplot
-initial_autoplot <- initial_results %>% 
+refined_runtimes <- tictoc_rf |> 
+  bind_rows(tictoc_bt_refined, tictoc_knn, tictoc_svm_rbf)
+
+# refined autoplot
+refined_autoplot <- refined_results %>% 
   autoplot(metric = "roc_auc") +
   labs(
     y = "ROC AUC",
@@ -42,13 +45,13 @@ initial_autoplot <- initial_results %>%
   ) +
   guides(shape = "none")
 
-initial_autoplot
+refined_autoplot
 
-# saving initial autoplot
-ggsave(initial_autoplot, filename = here("figures/initial_autoplot.jpg"))
+# saving refined autoplot
+ggsave(refined_autoplot, filename = here("figures/refined_autoplot.jpg"))
 
-# initial results table
-initial_results_table <- initial_results %>% 
+# refined results table
+refined_results_table <- refined_results %>% 
   collect_metrics() %>% 
   filter(.metric == "roc_auc") %>% 
   slice_max(mean, by = wflow_id) %>% 
@@ -62,12 +65,13 @@ initial_results_table <- initial_results %>%
     `mean_roc_auc` = mean,
     `num_models` = n
   ) %>% 
-  relocate(model, mean_roc_auc, std_err)
+  relocate(model, mean_roc_auc, std_err) |> 
+  bind_cols(refined_runtimes)
 
-initial_results_table
+refined_results_table
 
-`# saving initial results table ----
-save(initial_results_table, file = here("results/initial_results_table.rda"))
+`# saving refined results table ----
+save(refined_results_table, file = here("results/refined_results_table.rda"))
 
 # best hyperparameters
 show_best(bt_tuned, metric = "roc_auc")
