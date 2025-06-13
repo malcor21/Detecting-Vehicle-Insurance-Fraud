@@ -60,7 +60,7 @@ Again, Roc_Auc was used to compare models and assess the most optimal hyperparam
 load(here("results/initial_results_table.rda"))
 
 initial_results_table |>
-  knitr::kable(digits = 4)
+  knitr::kable(digits = 4) 
 
 ```
 
