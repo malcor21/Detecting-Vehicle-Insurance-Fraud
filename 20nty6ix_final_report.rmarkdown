@@ -1,0 +1,174 @@
+---
+title: "Detecting Vehicle Insurance Fraud using Classification Models"
+subtitle: |
+  | Final Project Report
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Andrew Ladhani
+  - name: Reed Malcom
+  - name: William Xie
+date: today
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
+---
+
+```{r}
+#| label: load-packages-data
+#| echo: false
+
+# loading packages
+library(tidyverse)
+library(here)
+library(tidymodels)
+
+
+# loading objects
+load(here("results/bt_tune.rda"))
+
+```
+
+
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
+
+:::
+
+## Introduction
+
+Detecting fraud is a key consideration for insurance companies, both to avoid phony payouts and to maintain accurate data on their policyholders. Fraud forecasting therefore presents a valuable application of machine learning workflows: a firm could use predictive modeling to screen new applicants or flag potential fraud cases among current policyholders for review. The auto insurance market could be particularly amenable to machine learning tools given each individual claim’s wealth of observable physical and administrative features to inform prediction.
+
+### Data and Project Structure
+
+This exercise seeks to classify whether auto insurance claims are fraudulent. We utilize the “Vehicle Insurance Claim Fraud Detection” dataset from Kaggle user Shivam Bansal.[^1] Though the dataset was uploaded in 2022, the attached discussion page credits the original file to an Oracle practice prediction problem.[^2] The corresponding GitHub repository is not quite clear as to whether the dataset is organic or synthetic, but we elect to move forward with the exercise due to the data’s reputable source and lack of “red flags” during exploration.[^3] Finally, it is important to note that the Oracle fraud data was collected from 1994 to 1996, so the models generated during this exercise might not be generalizable to current claims. Still, we believe that the problem could serve as a useful test case for future insurance claim modeling, due to both the types of predictors and the general machine learning principles applied.
+
+This classification problem employs a standard predictive modeling pipeline approach. After initial data processing, we use nine familiar machine learning models to forecast fraud. We then evaluate those preliminary results, refine our preprocessing and tuning methods, and conduct a final model fitting and evaluation.
+
+[^1]: Shivam Bansal (2022), [Vehicle Insurance Claim Fraud Detection](https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection)
+
+[^2]: Charlie Berger (2020), [A Two-Step Process for Detecting Fraud using Oracle Machine Learning](https://blogs.oracle.com/machinelearning/post/a-two-step-process-for-detecting-fraud-using-oracle-machine-learning)
+
+[^3]: AnalyticsandDataOracleUserCommunity (2021), [Machine Learning/claims](https://github.com/AnalyticsandDataOracleUserCommunity/MachineLearning.git)
+
+## Data Overview 
+
+### Data Cleaning
+
+The Oracle insurance fraud dataset was imported in fairly clean condition. Throughout the data’s 15420 observations and 32 potential predictors, only 320 rows demonstrated any missingness whatsoever. Each of those observations lacked an age value, with the reported number being zero. Out of concern for the accuracy of those observations overall and given our wealth of data, we elected to filter those rows from the dataset, though we acknowledge that this might have introduced bias into our predictions if missingness was not at random. 
+
+After variable retyping, the fraud dataset contained 24 categorical and 8 numeric predictors, although two of the latter type were eventually excluded as identifiers. We used the janitor package to clean variable names. Categorical predictor value labels were functional as imported and therefore not updated. 
+
+### Exploratory Data Analysis
+
+![Fraud incidence across insurance claims](figures/fraud_dist.jpg){#fig-fraud-dist}
+
+@fig-fraud-dist shows the outcome variable, an indicator for insurance fraud, to be highly imbalanced from the outset. Only 892 of the 15110 insurance claims were detected as fraudulent; the corresponding 15.9:1 majority-minority class ratio was well above the advised ceiling of 10:1. We therefore processed the dataset to improve predictive power: first, we downsampled the cleaned dataset to the 10:1 ceiling. Then, after splitting the data (discussed in depth below), we upsampled the training sample to a 3:1 majority-minority class ratio to further boost model performance.
+
+![Fraud incidence by vehicle make](figures/fraud_make_eda.jpg){#fig-make}
+
+We later conducted a comprehensive exploratory data analysis to inform preprocessing for the model refinement step. We temporarily split 60 percent of the training dataset for examination, then conducted bivariate analyses of relevant predictors alongside the outcome variable to examine distributions and guide refactoring. For example, as indicated in @fig-make, the make predictor was imbalanced such that many small manufacturers were grouped together in the “Other” category during prediction. However, some small manufacturers like BMW and Saab demonstrated high fraud incidence, while others including Dodge did not. To capture that divergence, we combined uncommon manufacturers into “High fraud” and “Low fraud” groups. Similar EDA was conducted for a number of other predictors to reclaim information and reduce run times.
+
+## Methods
+
+### Initial Setup
+
+To predict insurance fraud incidence, we designed a classification problem workflow according to a standard pipeline organization. We began by downsampling the dataset to the desired 10:1 majority-minority class ratio. Then, splitting was conducted using target variable stratification, assigning 80 percent of claims to the training sample and 20 percent to the testing sample. As mentioned above, we also upsampled the training set at this stage, narrowing the majority-minority target variable ratio to 3:1 to improve predictive performance. Finally, we resampled the training dataset using v-fold cross validation. We utilized 5 folds and 3 repeats for cross validation, which increased robustness by generating 15 resample instances while avoiding oversplitting. We used that resampling framework for both general variable selection and model fitting.
+
+### Models and Parameters
+
+
+
+
+
+
+
+### Preprocessing 
+
+To inform our preprocessing in both the initial building and refinement steps, we conducted variable selection using a basic random forest model. Using only the recommended steps for variable selection preprocessing, we fitted an impurity random forest model to determine the most relevant predictors for forecasting fraud. We then arbitrarily selected the top 20 variables for use in the main model fittings.
+
+The first model building stage also took a broad “kitchen sink” approach to preprocessing. All predictors save for a claim identifier and a year variable—we were not interested in observation year for generalizability reasons—were used to predict fraud incidence. We generated four preprocessing objects to tailor our approach to each broad model type: random forest and boosted trees models used the tree-based object, the elastic net and MARS workflow utilized a linear guide. Each of the four objects included the `tidymodels`-recommended preprocessing steps for the relevant model types.[^4] 
+
+
+Beyond the standard steps, we alsod directed our models to capture rare and novel levels of the categorical variables
+and filtered out near-zero variance predictors. Further, the linear preprocessing object generated interaction terms between all numeric predictors, then applied a principal components analysis transformation to reduce dimensionality. 
+This step was implemented to maximize information capture, and therefore predictive power, within the elastic net and MARS models. The number of principal components was tuned alongside model-specific parameters during the tuning phase. 
+Principal components analysis without interaction terms was also implemented for the support vector machines and neural network models for similar reasons.
+
+Preprocessing for the model refinement phase built upon the objects generated above, with all of the “kitchen sink” and first principle components steps being replicated, Bespoke objects were again generated for each model group. We also conducted refactoring based on exploratory data analysis, which will be discussed in the relevant section below.
+
+[^4]: Tidy Modeling with R (n.d.), [A Recommended Preprocessing](https://www.tmwr.org/pre-proc-table)
+
+## Model Building & Selection Results
+
+Again, Roc_Auc was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset. 
+
+
+
+```{r}
+#| label: tbl-performance
+#| tbl-cap: Performance and runtimes for each model type
+#| echo: false
+
+load(here("results/initial_results_table.rda"))
+
+initial_results_table |>
+  knitr::kable(digits = 4) 
+
+```
+
+
+
+@tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this mose. Next highest was nearest neighbor, before a substantial drop off to SVM.
+
+
+| Model Type          | Best Hyperparameters |
+|:---------------------|-----------------:|
+| Elastic net          |        penalty: 1, mixture: 0, num_comp 10                          |
+| K-nearest neighbors  |        neighbors: 5                                            |
+| Random forest        |        mtry: 10 trees: 1525 min_n: 2                            |
+| Boosted tree         |        mtry: 10 trees: 2000 min_n: 2 learn_rate: 0.0398       |
+| Mars                 |        num_terms: 5 prod_degree: 1 num_comp: 8                           |
+| SVM RBF              |        cost: 5.14 rbf sigma: 0.396 num_comp: 10                                            |
+| Neural Net           |        hidden_units: 10 penalty: 0.000 num_comp: 10                          |
+
+: Best Hyperparameters for Each Model Type (Drafted) {#tbl-draftedhypers .striped .hover}
+
+@tbl-draftedhypers displays the best hyperparameters for each model type. These will be explored further with figures.The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+
+
+
+```{r}
+#| label: fig-bt1
+#| fig-cap: Tuning Accuracies for Boosted Tree
+
+autoplot(bt_tuned, metric = "roc_auc")
+```
+
+
+
+@fig-bt1 is more difficult to interpret. Generally, as trees increases accuracy does too, however, the best models with mid-range learning rates, the best number of trees is actually 1620. The best models have a learning rate of 0.00758, decreasing in accuracy if this is changed in either direction. min_n seems to make very little difference overall, with the best value for the basic recipe being 32. However, there seems to be almost no change in accuracy plots when min_n in changed, moving up and down columns. Finally, the number of randomly selected predictors, unless learning rate is enormous, does always seem to increase accuracy when increased. However, this is limited by the number of predictors, so it can't really be increased further. Additionally, these changes are minimal after reaching the middle ranges, with these increases tapering off.
+
+Other than this final hyperparameter, the best model has all hyperparameter in the middle of the tuning ranges. The tuning was thus very successful and the ranges used were appropriate. The only way to really improve further is to narrow the ranges around the best models, or to have more levels to hit more precise values. This risks overfitting, however.
+
+## Comment on Generative AI Use
+
+Generative AI output was used minimally during the course of this project. Output from ChatGPT-4o was employed to troubleshoot limited table code during the exploratory data analysis step. We affirm that no other portions of the problem utilized code or conceptual advice from generative AI sources.
+

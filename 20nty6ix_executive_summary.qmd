@@ -1,5 +1,28 @@
 ---
-title: "20nty6ix_executive_summary"
-format: html
----
+title: "Detecting Vehicle Insurance Fraud using Classification Models"
+subtitle: |
+  | Executive Summary 
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Andrew Ladhani
+  - name: Reed Malcom
+  - name: William Xie
+date: today
 
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
+---
