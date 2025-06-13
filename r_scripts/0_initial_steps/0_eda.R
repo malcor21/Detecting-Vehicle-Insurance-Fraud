@@ -122,13 +122,13 @@ num_cars_viz <- fraud_eda |>
   ggplot(aes(x = number_of_cars, fill = fraud_found_p)) +
   geom_bar() + 
   labs(
-    y = "Policy type",
-    title = "Fraud by policy type", 
+    y = "Number of cars",
+    title = "Fraud by number of cars", 
     x = NULL,
-    color = "Fraud"
+    fill = "Fraud"
   )
 
-ggsave(policy_type_viz, filename = here("figures/policy_type_viz.jpg"))
+ggsave(num_cars_viz, filename = here("figures/num_cars_viz.jpg"))
 
 ## examining age ----
 fraud_eda |> 
@@ -180,7 +180,7 @@ week_of_month_viz <- fraud_eda |>
     x = "Week of month that claim was filed",
     title = "Fraud by week of claim filing", 
     y = NULL,
-    color = "Fraud"
+    fill = "Fraud"
   )
 
 ggsave(week_of_month_viz, filename = here("figures/week_of_month_viz.jpg"))
@@ -318,7 +318,7 @@ policy_type_viz <- fraud_eda |>
     y = "Policy type",
     title = "Fraud by policy type", 
     x = NULL,
-    color = "Fraud"
+    fill = "Fraud"
   )
 
 ggsave(policy_type_viz, filename = here("figures/policy_type_viz.jpg"))
