@@ -161,9 +161,17 @@ table(fraud_eda$fault, fraud_eda$fraud_found_p)
 # third party way less likely. But can't do anything here in terms of preproc
 
 ## week of month claimed ----
-fraud_eda |> 
-  ggplot(aes(week_of_month_claimed, fraud_found_p)) +
-  geom_boxplot()
+week_of_month_viz <- fraud_eda |> 
+  ggplot(aes(x = week_of_month_claimed, fill = fraud_found_p)) +
+  geom_bar() + 
+  labs(
+    x = "Week of month that claim was filed",
+    title = "Fraud by week of claim filing", 
+    y = NULL,
+    color = "Fraud"
+  )
+
+ggsave(week_of_month_viz, filename = here("figures/week_of_month_viz.jpg"))
 
 table(fraud_eda$week_of_month_claimed, fraud_eda$fraud_found_p)
 1147/119
@@ -290,6 +298,19 @@ fraud_upsample |>
 # policy type
 table(fraud_upsample$policy_type, fraud_upsample$fraud_found_p)
 (129+135)/1895.4  
+
+policy_type_viz <- fraud_eda |> 
+  ggplot(aes(y = policy_type, fill = fraud_found_p)) +
+  geom_bar() + 
+  labs(
+    y = "Policy type",
+    title = "Fraud by policy type", 
+    x = NULL,
+    color = "Fraud"
+  )
+
+ggsave(policy_type_viz, filename = here("figures/policy_type_viz.jpg"))
+
 # sport collision is already its own column i guess
 
 # fraud upsample
