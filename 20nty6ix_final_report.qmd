@@ -257,11 +257,36 @@ To summarize the findings from the tuning and ensemble analyses:
 * The Ensemble model performs very well, and likely will be the final model selected at the next step. The high SVM inclusion was surprising but points to a need for a linear model to perform functions tree based models can't, like extrapolation.
 * All models that were used to generate it, KNN, SVM, RF and BT will be carried over.
 
+## Model Refinement
 
+### Refined Feature Engineering
+
+As described in the Exploratory Data Analysis section, bivariate visualizations of Oracle dataset predictors were used to inform preprocessing changes to the refined models. For all feature engineering objects used during the refinement stage, we:
+
+* Changed the variable denoting the week of the month that claims were filed into a binary indicator. During exploratory analysis, we noticed that claims from the first three weeks of the month had a similar, and consistently higher, fraud rate than those from the latter two, so implemented a binary cutoff
+* Combined the rare but similar all-perils utility vehicle and sports vehicle collision insurance plans, which shared a fraud incidence distinct from the other rare policy types
+* Collapsed the month of claim filing predictor into a binary between high fraud months—April, August, February, March, and September—the other, lower fraud months
+* Consolidated rare vehicle makes displaying “High fraud” and “Low fraud” rates, as described in the EDA section
+* Merged all vehicle ages below 4 years together into a single category, since the component factor levels were both rare and similar
+* Simplified the number of cars predictor by integrating all levels from 3 to 8 cars. Claims reporting any number of vehicles above 3 were infrequent and demonstrated close fraud rates
+
+See the Visual Appendix for additional figures corresponding to the feature engineering changes described above.
 
 ## Comment on Generative AI Use
 
 Generative AI output was used minimally during the course of this project. Output from ChatGPT-4o was employed to troubleshoot limited table code during the exploratory data analysis step. We affirm that no other portions of the problem utilized code or conceptual advice from generative AI sources.
+
+## Visual Appendix: Exploratory Data Analysis
+
+This Visual Appendix provides bivariate visualizations that guided the feature
+engineering updates conducted during the Refinement stage.
+
+![Fraud by week of claim filing in month](figures/week_of_month_viz.jpg){#fig-eda1}
+
+![Fraud by insurance policy type](figures/policy_type_viz.jpg){#fig-eda2}
+
+![Fraud incidence by vehicle age](figures/vehicle_age_eda.jpg){#fig-eda3}
+![Fraud by number of cars](figures/num_cars_viz.jpg){#fig-eda4}
 
 
 # Appendix: Tuning Parameter Analysis
