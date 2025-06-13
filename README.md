@@ -29,7 +29,17 @@ Our final project will utilize the “Vehicle Insurance Claim Fraud Detection”
 ### Scripts
 
 - 20nty6ix_executive_summary.qmd': file for creating the executive report
+- 20nty6ix_executive_summary.html': html file for the executive report
 - '20nty6ix_final_report.qmd': file for creating the final report
+- '20nty6ix_final_report.html': html file for the final report
+
+#### Note on Oversized Files and the Final Report
+
+The Final Report `.qmd` file cannot be reproduced directly from this GitHub repository
+due to the size of the loaded `stack_blend.rda` object. You can reproduce the Final Report
+by generating or downloading `stack_blend.rda ` manually. You can download `stack_blend.rda`,
+as well as other the large tuning objects generated during this project, at this
+[Google Drive](https://drive.google.com/drive/folders/10crvnBa1vpW2-wI_DyfisBg091pZZnmP?usp=drive_link).
 
 ## Contact Information
 

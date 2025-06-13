@@ -118,6 +118,18 @@ table(fraud_upsample$number_of_cars, fraud_upsample$fraud_found_p) |>
   )
 # combine 3/4 and 5/8 and more than 8
 
+num_cars_viz <- fraud_eda |> 
+  ggplot(aes(x = number_of_cars, fill = fraud_found_p)) +
+  geom_bar() + 
+  labs(
+    y = "Policy type",
+    title = "Fraud by policy type", 
+    x = NULL,
+    color = "Fraud"
+  )
+
+ggsave(policy_type_viz, filename = here("figures/policy_type_viz.jpg"))
+
 ## examining age ----
 fraud_eda |> 
   ggplot(aes(fraud_found_p, age)) +
