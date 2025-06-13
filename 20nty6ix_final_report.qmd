@@ -1,5 +1,5 @@
 ---
-title: "PLACEHOLDER TITLE"
+title: "Detecting Vehicle Insurance Fraud using Classification Models"
 subtitle: |
   | Final Project 
   | Data Science 3 with R (STAT 301-3)
@@ -47,5 +47,21 @@ library(here)
 
 :::
 
+
+# Model Building & Selection Results
+
+Again, Roc_Auc was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset. 
+
+```{r}
+#| label: tbl-performance
+#| tbl-cap: Performance and runtimes for each model type
+#| echo: false
+
+load(here("results/initial_results_table.rda"))
+
+initial_results_table |>
+  knitr::kable(digits = 4)
+
+```
 
 
