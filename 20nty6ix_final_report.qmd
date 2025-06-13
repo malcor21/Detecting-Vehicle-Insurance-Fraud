@@ -34,8 +34,11 @@ citation-location: margin
 # loading packages
 library(tidyverse)
 library(here)
+library(tidymodels)
+
 
 # loading objects
+load(here("results/bt_tune.rda"))
 
 ```
 
@@ -65,4 +68,30 @@ initial_results_table |>
 ```
 
 @tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this mose. Next highest was nearest neighbor, before a substantial drop off to SVM.
+
+
+| Model Type          | Best Hyperparameters |
+|:---------------------|-----------------:|
+| Elastic net          |        penalty: 1, mixture: 0, num_comp 10                          |
+| K-nearest neighbors  |        neighbors: 5                                            |
+| Random forest        |        mtry: 10 trees: 1525 min_n: 2                            |
+| Boosted tree         |        mtry: 10 trees: 2000 min_n: 2 learn_rate: 0.0398       |
+| Mars                 |        num_terms: 5 prod_degree: 1 num_comp: 8                           |
+| SVM RBF              |        cost: 5.14 rbf sigma: 0.396 num_comp: 10                                            |
+| Neural Net           |        hidden_units: 10 penalty: 0.000 num_comp: 10                          |
+
+: Best Hyperparameters for Each Model Type (Drafted) {#tbl-draftedhypers .striped .hover}
+
+@tbl-draftedhypers displays the best hyperparameters for each model type. These will be explored further with figures.The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+
+```{r}
+#| label: fig-bt1
+#| fig-cap: Tuning Accuracies for Boosted Tree
+
+autoplot(bt_tuned, metric = "roc_auc")
+```
+
+@fig-bt1 is more difficult to interpret. Generally, as trees increases accuracy does too, however, the best models with mid-range learning rates, the best number of trees is actually 1620. The best models have a learning rate of 0.00758, decreasing in accuracy if this is changed in either direction. min_n seems to make very little difference overall, with the best value for the basic recipe being 32. However, there seems to be almost no change in accuracy plots when min_n in changed, moving up and down columns. Finally, the number of randomly selected predictors, unless learning rate is enormous, does always seem to increase accuracy when increased. However, this is limited by the number of predictors, so it can't really be increased further. Additionally, these changes are minimal after reaching the middle ranges, with these increases tapering off.
+
+Other than this final hyperparameter, the best model has all hyperparameter in the middle of the tuning ranges. The tuning was thus very successful and the ranges used were appropriate. The only way to really improve further is to narrow the ranges around the best models, or to have more levels to hit more precise values. This risks overfitting, however.
 
