@@ -18,9 +18,13 @@ format:
     embed-resources: true
     code-fold: false
     link-external-newwindow: true
+    echo: false
+    
 
 execute:
   warning: false
+  
+
 
 from: markdown+emoji
 reference-location: margin
@@ -35,10 +39,13 @@ citation-location: margin
 library(tidyverse)
 library(here)
 library(tidymodels)
+library(stacks)
 
 
 # loading objects
 load(here("results/bt_tune.rda"))
+load(here("results/knn_tune.rda"))
+load(here("results/stack_blend.rda"))
 
 ```
 
@@ -154,9 +161,37 @@ initial_results_table |>
 autoplot(bt_tuned, metric = "roc_auc")
 ```
 
-@fig-bt1 is more difficult to interpret. Generally, as trees increases accuracy does too, however, the best models with mid-range learning rates, the best number of trees is actually 1620. The best models have a learning rate of 0.00758, decreasing in accuracy if this is changed in either direction. min_n seems to make very little difference overall, with the best value for the basic recipe being 32. However, there seems to be almost no change in accuracy plots when min_n in changed, moving up and down columns. Finally, the number of randomly selected predictors, unless learning rate is enormous, does always seem to increase accuracy when increased. However, this is limited by the number of predictors, so it can't really be increased further. Additionally, these changes are minimal after reaching the middle ranges, with these increases tapering off.
+@fig-bt1 is slightly difficult to interpret due to the amount of graphs present. Generally, as the number of trees increases roc_auc does too, however, the returns diminish substantially. The best models have a learning rate of 0.0398, decreasing in roc_auc slightly if this value is raised and plummeting if lowered. min_n seems to make very little difference overall, with the best value being 2. While this can lead to overfitting, lower values consistently produce better results.Finally, the number of randomly selected predictors slightly increases roc_auc if raised up to 10, but this gain seems to flatten out substantially after 6.
 
-Other than this final hyperparameter, the best model has all hyperparameter in the middle of the tuning ranges. The tuning was thus very successful and the ranges used were appropriate. The only way to really improve further is to narrow the ranges around the best models, or to have more levels to hit more precise values. This risks overfitting, however.
+The next round of tuning can therefore focus on increasing the ranges for values like trees and mtry in which the tuning endpoints show the highest performance.
+
+```{r}
+#| label: fig-knn-1
+#| fig-cap: Tuning Accuracies for Nearest Neighbors
+
+autoplot(knn_tune, metric = "roc_auc")
+```
+
+@fig-knn-1 is much easier to interpret. It is clear that after 5 nearest neighbors are used, any additional increase dramatically lowers roc_auc. For future models, to save resources, tuning can be done more tightly around this 5 neighbor range. The tuning ranges set were appropriate, containing the highest roc_auc value.
+
+```{r}
+#| label: fig-ensemble-1
+#| fig-cap: Ensemble Model Tuning roc_auc
+
+autoplot(stack_blend)
+```
+
+@fig-ensemble-1 shows very high ensemble, also nearly perfect at around 0.99, much like the random forest model. From this performance, the ensemble model appears very promising. We also would expect it to be more resilient to testing data dissimilarity to training data since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning. 
+
+```{r}
+#| label: fig-ensemble-1-build
+#| fig-cap: Ensemble Model Components
+
+
+autoplot(stack_blend, type = "weights") 
+```
+
+@fig-ensemble-1-build displays that the model is actually composed mainly of the SVM model, which is very surprising. While the tree models do make up much of the remaining components, this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models, that tree models can't replicate. Whatever this is, it makes sense to select SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree and Random Forest for progression to the second phase of the project. 
 
 ## Comment on Generative AI Use
 
