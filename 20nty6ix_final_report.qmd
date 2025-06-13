@@ -262,3 +262,8 @@ To summarize the findings from the tuning and ensemble analyses:
 ## Comment on Generative AI Use
 
 Generative AI output was used minimally during the course of this project. Output from ChatGPT-4o was employed to troubleshoot limited table code during the exploratory data analysis step. We affirm that no other portions of the problem utilized code or conceptual advice from generative AI sources.
+
+
+# Appendix: Tuning Parameter Analysis
+
+
