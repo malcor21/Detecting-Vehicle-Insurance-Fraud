@@ -26,3 +26,202 @@ from: markdown+emoji
 reference-location: margin
 citation-location: margin 
 ---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Team 26 Github Repo Link](https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git)
+
+:::
+
+## Introduction
+
+Detecting fraud is a key consideration for insurance companies, both to avoid phony
+payouts and to maintain accurate data on their policyholders. To screen new applicants
+or flag potential fraud cases among current policyholders for review, a firm could
+employ the power of machine learning tools. 
+
+This exercise seeks to classify whether auto insurance claims are fraudulent based
+on policyholder, contract, and vehicle characteristics. We utilize the “Vehicle 
+Insurance Claim Fraud Detection” dataset from Kaggle user Shivam Bansal.[^1] Though the dataset
+originally compiled by Oracle, was collected from 1994 to 1996, we expect the machine learning
+approach and qualitative findings to be generalizable to current claims if not
+the models themselves. This problem employs a number of different machine learning models, with intermediate
+refining steps, to forecast fraud.
+
+[^1]: Shivam Bansal (2022), [Vehicle Insurance Claim Fraud Detection](https://www.kaggle.com/datasets/shivamb/vehicle-claim-fraud-detection)
+
+## Data Overview 
+
+The Oracle insurance fraud dataset was imported in fairly clean condition, with minimal
+missignness.
+
+![Fraud incidence across insurance claims](figures/fraud_dist.jpg){#fig-fraud-dist}
+
+As shown in @fig-fraud-dist, the outcome variable, an indicator for insurance fraud, was highly imbalanced from the outset.
+We applied appropriate statistical methods, downsampling and upsampling, to balance
+the dataset to improve our predictions. We also conducted a comprehensive exploratory data analysis
+to inform our modeling approach.
+
+## Methods
+
+### Initial Setup
+
+To predict insurance fraud incidence, we first conducted downsampling and upsampling
+as mentioned above, splitting the Oracle dataset to ensure unbiased modeling. We
+used resampling methods to generate robust estimates for nine machine learning
+models:
+
+1. Null
+A baseline model which always predicts the most common classification outcome in the training data.
+
+2. Random Forest
+This model builds a series of decision trees using a randomly chosen subset of the data and chooses random predictors along which classification outcomes are chosen. 
+
+3. Boosted Tree
+The boosted trees model begins with a base prediction and utilizes a set of sequential decision trees to modify and update the final prediction. 
+
+4. Nearest Neighbors
+This model makes predictions for a new observation based on the outcome for a predetermined number of closest observations in the training set. 
+
+5. Support Vector Machine (SVM)
+This model plots points within a space and determines the best possible boundary by which observations with two distinct outcomes, fraud or nonfraud, can be separated. 
+
+6. Neural Network/MLP
+This model, inspired by the structure of the human brain, uses a series of neuron-like
+layers to generate predictions.
+
+7. Elastic Net (Penalized Logistic Regression)
+A traditional linear model that introduces which penalizes variables that are not useful for prediction.ween a linear measure and squared measure of the sum of the coefficients in the base linear model
+
+8. Multivariate Adaptive Regression Splines (MARS)
+This model type builds a set of piecewise linear functions to approximate a relationship within data.
+
+9. Ensemble 
+Combines the predictions of many different models by assigning relative weights to the prediction outcomes for each model. 
+
+### Performance Metric
+Models in the initial model building phase were assessed using the ROC AUC metric (Receiver Operating Characteristic Area Under the Curve), which indicates a model’s ability to distinguish between positive and negative classification outcomes. In the context of our prediction problem, this metric indicates the probability that a model will correctly rank a random instance of fraud above a random instance of non-fraud.
+
+
+
+
+
+
+### Preprocessing 
+
+To inform our preprocessing in both the initial building and refinement steps, we conducted variable selection using a basic random forest model. Using only the recommended steps for variable selection preprocessing, we fitted an impurity random forest model to determine the most relevant predictors for forecasting fraud. We then arbitrarily selected the top 20 variables for use in the main model fittings.
+
+The first model building stage also took a broad “kitchen sink” approach to preprocessing. All predictors save for a claim identifier and a year variable—we were not interested in observation year for generalizability reasons—were used to predict fraud incidence. We generated four preprocessing objects to tailor our approach to each broad model type: random forest and boosted trees models used the tree-based object, the elastic net and MARS workflow utilized a linear guide. Each of the four objects included the `tidymodels`-recommended preprocessing steps for the relevant model types.[^4] 
+
+
+Beyond the standard steps, we alsod directed our models to capture rare and novel levels of the categorical variables
+and filtered out near-zero variance predictors. Further, the linear preprocessing object generated interaction terms between all numeric predictors, then applied a principal components analysis transformation to reduce dimensionality. 
+This step was implemented to maximize information capture, and therefore predictive power, within the elastic net and MARS models. The number of principal components was tuned alongside model-specific parameters during the tuning phase. 
+Principal components analysis without interaction terms was also implemented for the support vector machines and neural network models for similar reasons.
+
+Preprocessing for the model refinement phase built upon the objects generated above, with all of the “kitchen sink” and first principle components steps being replicated, Bespoke objects were again generated for each model group. We also conducted refactoring based on exploratory data analysis, which will be discussed in the relevant section below.
+
+[^4]: Tidy Modeling with R (n.d.), [A Recommended Preprocessing](https://www.tmwr.org/pre-proc-table)
+
+## Model Building & Selection Results
+
+Again, ROC AUC was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset. 
+
+```{r}
+#| label: tbl-performance
+#| tbl-cap: Performance and runtimes for each model type
+#| echo: false
+
+load(here("results/initial_results_table.rda"))
+
+initial_results_table |>
+  rename(
+    "Model" = model,
+    "Mean Roc_Auc" = mean_roc_auc,
+    "Standard Error" = std_err,
+    "Number Of Models" = num_models
+  ) |>
+  knitr::kable(digits = 4) 
+
+```
+
+@tbl-performance displays that overall, the highest roc_auc belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were reasonably close to this model. Next highest was nearest neighbor, before a substantial drop off to SVM. Aside from KNN, the models that did the best on this step also took the longest to run, with the tree models completing in hours while the others took minutes.
+
+
+| Model Type          | Best Hyperparameters |
+|:---------------------|-----------------:|
+| Elastic net          |        penalty: 1, mixture: 0, num_comp 10                          |
+| K-nearest neighbors  |        neighbors: 5                                            |
+| Random forest        |        mtry: 10 trees: 1525 min_n: 2                            |
+| Boosted tree         |        mtry: 10 trees: 2000 min_n: 2 learn_rate: 0.0398       |
+| Mars                 |        num_terms: 5 prod_degree: 1 num_comp: 8                           |
+| SVM RBF              |        cost: 5.14 rbf sigma: 0.396 num_comp: 10                                            |
+| Neural Net           |        hidden_units: 10 penalty: 0.000 num_comp: 10                          |
+
+: Best Hyperparameters for Each Model Type (Drafted) {#tbl-1hypers .striped .hover}
+
+@tbl-1hypers displays the best hyperparameters for each model type. These will be explored further with figures. The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+
+```{r}
+#| label: fig-bt1
+#| fig-cap: Tuning Accuracies for Boosted Tree
+
+autoplot(bt_tuned, metric = "roc_auc")
+```
+
+@fig-bt1 is slightly difficult to interpret due to the amount of graphs present. Generally, as the number of trees increases roc_auc does too, however, the returns diminish substantially. The best models have a learning rate of 0.0398, decreasing in roc_auc slightly if this value is raised and plummeting if lowered. min_n seems to make very little difference overall, with the best value being 2. While this can lead to overfitting, lower values consistently produce better results.Finally, the number of randomly selected predictors slightly increases roc_auc if raised up to 10, but this gain seems to flatten out substantially after 6.
+
+The next round of tuning can therefore focus on increasing the ranges for values like trees and mtry in which the tuning endpoints show the highest performance.
+
+```{r}
+#| label: fig-knn-1
+#| fig-cap: Tuning Accuracies for Nearest Neighbors
+
+autoplot(knn_tune, metric = "roc_auc")
+```
+
+@fig-knn-1 is much easier to interpret. It is clear that after 5 nearest neighbors are used, any additional increase dramatically lowers roc_auc. For future models, to save resources, tuning can be done more tightly around this 5 neighbor range. The tuning ranges set were appropriate, containing the highest roc_auc value.
+
+```{r}
+#| label: fig-ensemble-1
+#| fig-cap: Ensemble Model Tuning roc_auc
+
+autoplot(stack_blend)
+```
+
+@fig-ensemble-1 shows very high ensemble, also nearly perfect at around 0.99, much like the random forest model. From this performance, the ensemble model appears very promising. We also would expect it to be more resilient to testing data dissimilarity to training data since it is composed from many models. Therefore, we can plan on moving each model that was incorporated in the ensemble model to the next step of preprocessing and retuning. 
+
+```{r}
+#| label: fig-ensemble-1-build
+#| fig-cap: Ensemble Model Components
+
+
+autoplot(stack_blend, type = "weights") 
+```
+
+@fig-ensemble-1-build displays that the model is actually composed mainly of the SVM model, which is very surprising. While the tree models do make up much of the remaining components, this inclusion of a much weaker model as the highest weighted model by a huge margin suggests that this more linear model has some use case in the ensemble models, that tree models can't replicate. Whatever this is, it makes sense to select SVM, along with the other inclusions and the top 3 models, Nearest Neighbor, Boosted Tree and Random Forest for progression to the second phase of the project. 
+
+To summarize the findings from the tuning and ensemble analyses:
+
+* The tree based models have been tuned fairly well, with the only top performances on the edges of tuning ranges exhibiting substantial diminishing returns. These ranges will be expanded further in the next step, but big returns in Roc_Auc are not expected.
+* KNN and SVM models appear to be tuned well.
+* The Ensemble model performs very well, and likely will be the final model selected at the next step. The high SVM inclusion was surprising but points to a need for a linear model to perform functions tree based models can't, like extrapolation.
+* All models that were used to generate it, KNN, SVM, RF and BT will be carried over.
+
+## Model Refinement
+
+The secondary phase of our model building process is a model refinement process in which we examine our most promising model types and conduct a secondary tuning phase for improved model performance. For our refinement process, we added additional pre-processing steps before re-tuning the following models with refined hyperparameter ranges: KNN, SVM, Boosted Tree and Random Forest. These models were chosen for this phase because they were the top performing models based on preliminary tuning results (see @tbl-performance). Additionally, these were also the only models with nonzero coefficients in the ensemble model.
+
+### Refined Feature Engineering
+
+As described in the Exploratory Data Analysis section, bivariate visualizations of Oracle dataset predictors were used to inform preprocessing changes to the refined models. For all feature engineering objects used during the refinement stage, we:
+
+* Changed the variable denoting the week of the month that claims were filed into a binary indicator. During exploratory analysis, we noticed that claims from the first three weeks of the month had a similar, and consistently higher, fraud rate than those from the latter two, so implemented a binary cutoff
+* Combined the rare but similar all-perils utility vehicle and sports vehicle collision insurance plans, which shared a fraud incidence distinct from the other rare policy types
+* Collapsed the month of claim filing predictor into a binary between high fraud months—April, August, February, March, and September—the other, lower fraud months
+* Consolidated rare vehicle makes displaying “High fraud” and “Low fraud” rates, as described in the EDA section
+* Merged all vehicle ages below 4 years together into a single category, since the component factor levels were both rare and similar
+* Simplified the number of cars predictor by integrating all levels from 3 to 8 cars. Claims reporting any number of vehicles above 3 were infrequent and demonstrated close fraud rates
+
