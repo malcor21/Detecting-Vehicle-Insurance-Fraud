@@ -44,8 +44,13 @@ library(stacks)
 
 # loading objects
 load(here("results/bt_tune.rda"))
+load(here("results/rf_tune.rda"))
 load(here("results/knn_tune.rda"))
+load(here("results/bt_tune_refined.rda"))
+load(here("results/rf_tune_refined.rda"))
+load(here("results/svm_rbf_tune_refined.rda"))
 load(here("results/stack_blend.rda"))
+load(here("results/stack_blend_refined.rda"))
 
 ```
 
@@ -209,7 +214,17 @@ initial_results_table |>
 
 : Best Hyperparameters for Each Model Type (Drafted) {#tbl-1hypers .striped .hover}
 
-@tbl-1hypers displays the best hyperparameters for each model type. These will be explored further with figures. The tuning for the random forest model and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+@tbl-1hypers displays the best hyperparameters for each model type. These will be explored further with figures. The tuning for the random forest, boosted tree and nearest neighbor models will be shown below. The rest of the tuning will be outlined in the appendix. 
+
+```{r}
+#| label: fig-rf1
+#| fig-cap: Tuning Accuracies for Random Forest
+
+autoplot(rf_tune, metric = "roc_auc")
+```
+
+@fig-rf1 shows that generally, as the number of trees increases roc_auc does too, however, highest values for this show very little improvement over lower values, so the range could be raised slightly from 2000 in the next run but minimal returns are expected. min_n clearly is best at 2, and makes a huge difference in the roc_auc. While this can lead to overfitting, lower values consistently produce better results. Finally, the number of randomly selected predictors slightly increases roc_auc if raised up to 10. This is worth bumping up to the 10-20 range, though returns diminish.
+
 
 ```{r}
 #| label: fig-bt1
@@ -273,6 +288,91 @@ As described in the Exploratory Data Analysis section, bivariate visualizations 
 * Simplified the number of cars predictor by integrating all levels from 3 to 8 cars. Claims reporting any number of vehicles above 3 were infrequent and demonstrated close fraud rates
 
 See the Visual Appendix for additional figures corresponding to the feature engineering changes described above.
+
+### Refined Model Tuning 
+
+```{r}
+#| label: tbl-performance-2
+#| tbl-cap: Performance and runtimes for each model type, revised
+#| echo: false
+
+load(here("results/refined_results_table.rda"))
+
+refined_results_table |>
+  select(model...1, mean_roc_auc, std_err, num_models, runtime) |>
+  rename(
+    "Model" = model...1,
+    "Mean Roc_Auc" = mean_roc_auc,
+    "Standard Error" = std_err,
+    "Number Of Models" = num_models,
+    "Runtime" = runtime
+  ) |>
+  knitr::kable(digits = 4) 
+
+```
+
+@tbl-performance-2 displays that overall, the highest roc_auc again belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were again reasonably close to this model. Next highest was nearest neighbor, with SVM again being lowest. Howver, this model increased in performance enormously, improving around 0.05 while the others improved by tiny margins.
+
+
+| Model Type          | Best Hyperparameters |
+|:---------------------|-----------------:|
+| K-nearest neighbors  |        neighbors: 5                                           |
+| Random forest        |        mtry: 13 trees: 3000 min_n: 2                          |
+| Boosted tree         |        mtry: 10 trees: 1361 min_n: 2 learn_rate: 0.155        |
+| SVM RBF              |        cost: 9.77 rbf sigma: 1 num_comp: 9.                   |
+
+: Best Hyperparameters for Each Model Type (Drafted) {#tbl-2hypers .striped .hover}
+
+@tbl-2hypers displays the best hyperparameters for each model type. These will be explored further with figures. The tuning for the random forest, boosted tree and SVM are shown below. Nearest Neighbors has been ommitted entirely due to being virtually identical to the unrefined version.
+
+```{r}
+#| label: fig-rf2
+#| fig-cap: Tuning Accuracies for Refined Random Forest
+
+autoplot(rf_tune_refined, metric = "roc_auc")
+```
+
+@fig-rf2 shows very clear trends. Min_n is highest at 2 once again, with a clear drop in performance when this is raised, even though we tuned this over a smaller range closer to 2. The Trees seemed to make very little difference from 1000-3000, with 3000 technically winning by some insignificant margin. The number of variables randomly selected actually decreased performance after 13, while previously they raised it up to 10. It seems therefore that we found the sweet spot for this variable between 10 and 13, and that going in either direction out of this range worsened performance. Finding this range indicated very successful tuning.
+
+```{r}
+#| label: fig-bt2
+#| fig-cap: Tuning Accuracies for Boosted Tree
+
+autoplot(bt_tuned_refined, metric = "roc_auc")
+```
+
+@fig-bt2 is a little different this round due to using a space filling grid to save computation time. Again, randomly selected predictors was optimal around 10. This time, there was no clear trend in performance based on trees, with the best performing in the middle. However, the optimal learning rate was much higher this run. Additionally, min_n was still best at two. The small change in learning rate may have had to do with the revamped variable selection, but it didn't change overall performance all that much.
+
+```{r}
+#| label: fig-svm-2
+#| fig-cap: Tuning Accuracies for Nearest Neighbors
+
+autoplot(svm_rbf_tune_refined, metric = "roc_auc")
+```
+
+@fig-svm-2 shows random trends in cost and components, while RBF sigma seems to increase all the way up to 0. This indicates that RBF sigma is best at 0, which is what was selected in the eventual ensemble model..
+
+```{r}
+#| label: fig-ensemble-2
+#| fig-cap: Ensemble Model Tuning roc_auc
+
+autoplot(stack_blend_refined)
+```
+
+@fig-ensemble-2 shows another strong ensemble performance, with nearly a 1.0 Roc Auc. Due to the general resiliency and adaptability of ensemble models, off of this estimate, we selected it to be our final model. It shows similar performance to RF and BT, but we expect the inclusion of other models to help accomodate for outliers better. The ensemble model was fit and then analyzed in the next section.
+
+```{r}
+#| label: fig-ensemble-2-build
+#| fig-cap: Ensemble Model Components Refined
+
+
+autoplot(stack_blend_refined, type = "weights") 
+```
+
+@fig-ensemble-2-build shows a heavy increase in RF inclusion in this model. This is more in line with what we expect, as this is our best model. Every model type is still included, justifying our choice of moving all four to the refined model stage of the project. 
+
+Since the roc_auc across the board was very high, we didn't see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.
+
 
 ## Comment on Generative AI Use
 
