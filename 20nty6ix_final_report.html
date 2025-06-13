@@ -3067,6 +3067,7 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#initial-setup" id="toc-initial-setup" class="nav-link" data-scroll-target="#initial-setup">Initial Setup</a></li>
   <li><a href="#models-and-parameters" id="toc-models-and-parameters" class="nav-link" data-scroll-target="#models-and-parameters">Models and Parameters</a></li>
+  <li><a href="#performance-metric" id="toc-performance-metric" class="nav-link" data-scroll-target="#performance-metric">Performance Metric</a></li>
   <li><a href="#preprocessing" id="toc-preprocessing" class="nav-link" data-scroll-target="#preprocessing">Preprocessing</a></li>
   </ul></li>
   <li><a href="#model-building-selection-results" id="toc-model-building-selection-results" class="nav-link" data-scroll-target="#model-building-selection-results">Model Building &amp; Selection Results</a></li>
@@ -3176,6 +3177,42 @@ Figure 2: Fraud incidence by vehicle make
 </section>
 <section id="models-and-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="models-and-parameters">Models and Parameters</h3>
+<p>In the initial tuning phase, we assessed the performance of nine different model types: 1. Null A baseline model which always predicts the most common classification outcome in the training data.</p>
+<ol start="2" type="1">
+<li>Random Forest This model builds a series of decision trees using a randomly chosen subset of the data and chooses random predictors along which classification outcomes are chosen. The results of each individual tree are then aggregated such that the majority vote (in a binary classification setting) determines the ultimate prediction of the model.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * <code>mtry</code>: the number of predictors randomly selected at each node within a decision tree * <code>trees</code>: the number of decision trees created for the model * <code>min_n</code>: the minimum number of remaining observations required to add an additional node in a decision tree</p>
+<ol start="3" type="1">
+<li>Boosted Tree Unlike the Random Forest model which builds a series of independent decision trees, this tree based model starts with a base prediction and utilizes a set of sequential decision trees to modify and update the final prediction.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * The three hyperparameters tuned for the Random Forest model (these hyperparameters play the exact same role in the tree building process as they do there) * <code>learn_rate</code>: controls the rate at which subsequent trees have more effect on the prediction outcome</p>
+<ol start="4" type="1">
+<li>Nearest Neighbors This model makes predictions for a new observation based on the outcome for a predetermined number of closest observations in the training set.</li>
+</ol>
+<p>The only hyperparameter tuned for this model is the <code>neighbors</code> hyperparameter, which selects the number of closest observations used by the model to generate a prediction.</p>
+<ol start="5" type="1">
+<li>Support Vector Machine (SVM) This model plots points within a space and determines the best possible boundary by which observations with two distinct classification outcomes can be separated. If more than one such boundary exists, it chooses the one that maximizes the distance between the boundary and the nearest observation belonging to each class. We opt for a specific class of SVM models that employs a Radial Basis Function (RBF) kernel, used for quantifying the similarity between two observations.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * <code>cost</code>: how much the model penalizes misclassification (which can occur if no clear boundary between outcome classes exists) * <code>rbf_sigma</code>: the width for the radius of the decision boundary</p>
+<ol start="6" type="1">
+<li>Neural Network/MLP This model consists of three components: an input layer, a series of one or more hidden layers, and an output layer. The input layer receives raw data, while the hidden layers apply a series of weights to the input data. These results are then used in the output layer to generate a final prediction.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * <code>hidden_units</code>: Controls the number of neurons in each hidden layer * <code>penalty</code>: the penalty term for which affects how strong the weights applied by each hidden layer are</p>
+<ol start="7" type="1">
+<li>Elastic Net (Penalized Logistic Regression) A traditional logistic regression model that introduces a penalty term and mixture term to weaken the effects of poor predictors on final predictions.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * <code>penalty</code>: how strongly weak predictors are penalized in the model * <code>mixture</code>: controls the how the penalty is proportioned between a linear measure and squared measure of the sum of the coefficients in the base linear model</p>
+<ol start="8" type="1">
+<li>Multivariate Adaptive Regression Splines This model type builds a set of piecewise linear functions to approximate a relationship within data and can be used for both prediction and inference.</li>
+</ol>
+<p>The following hyperparameters were tuned for this model: * <code>num_terms</code>: specifies the largest number of terms allowed in the model * <code>prod_degree</code>: the maximum degree of interaction terms between predictors allowed in the model</p>
+<ol start="9" type="1">
+<li>Ensemble Combines the predictions of many different models by assigning relative weights to the prediction outcomes for each model. More effective models are given higher weights than less effective or redundant models. Using the <code>stacks</code> package, our ensemble model determines these weights through an elastic net process.</li>
+</ol>
+</section>
+<section id="performance-metric" class="level3">
+<h3 class="anchored" data-anchor-id="performance-metric">Performance Metric</h3>
+<p>Models in the initial model building phase were assessed using the ROC AUC metric (Receiver Operating Characteristic Area Under the Curve), which indicates a model’s ability to distinguish between positive and negative classification outcomes. In the context of our prediction problem, this metric indicates the probability that a model will correctly rank a random instance of fraud above a random instance of non-fraud.</p>
 </section>
 <section id="preprocessing" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="preprocessing">Preprocessing</h3>
@@ -3187,7 +3224,7 @@ Figure 2: Fraud incidence by vehicle make
 </section>
 <section id="model-building-selection-results" class="level2">
 <h2 class="anchored" data-anchor-id="model-building-selection-results">Model Building &amp; Selection Results</h2>
-<p>Again, Roc_Auc was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset.</p>
+<p>Again, ROC AUC was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset.</p>
 <div class="cell">
 <div id="tbl-performance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
