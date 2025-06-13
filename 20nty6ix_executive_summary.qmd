@@ -195,22 +195,17 @@ and Random Forest for progression to the second phase of the project.
 To summarize the findings from the tuning and ensemble analyses:
 
 * The tree based models will be tuned in the next step, but big returns in Roc_Auc are not expected given their strong performance.
-* The Ensemble model performs very well, and likely will be the final model selected at the next step. The high SVM inclusion was surprising but points to a need for a linear model to perform functions tree based models can't, like extrapolation.
+* The Ensemble model performs very well, and likely will be the final model selected at the next step. 
 * All models that were used to generate it, KNN, SVM, RF and BT will be carried over.
 
 ## Model Refinement
 
 The secondary phase of our model building process is a model refinement process
 in which we examine our most promising model types and conduct a secondary tuning 
-phase for improved model performance. For our refinement process, we added additional
-pre-processing steps before re-tuning the following models: KNN, SVM, Boosted Tree and 
-Random Forest. These models were chosen for this phase because they were the top 
-performing models based on preliminary tuning results (see @tbl-performance). Additionally,
-these were also the only models that contributed to the ensemble model.
+phase for improved model performance. We added additional
+pre-processing steps before re-tuning the previously selected models.
 
-As noted in the Data Overview section, we used visual data analysis to guide how we updated the refined models. For all feature engineering objects used during the refinement stage, we combined rare observation groups together to steamline
-and simplify the models, emphasizing the claim qualities that seemed to strongly
-influence fraud incidence.
+We used visual data analysis to guide how we updated the refined models, combining rare observation groups together to streamline and simplify the models.
 
 ### Refined Model Tuning 
 
@@ -234,10 +229,10 @@ refined_results_table |>
 
 ```
 
-@tbl-performance-2 displays that overall, the highest roc_auc again belonged to the random forest model. No models were close to it in terms of standard error, but the boosted tree models were again reasonably close to this model. Next highest was nearest neighbor, with SVM again being lowest. However, this model increased in performance enormously, improving around 0.05 while the others improved by tiny margins.
+@tbl-performance-2 displays that overall, the highest ROC AUC again belonged to the random forest model. SVM increased in performance enormously, improving around 0.05 while the others improved by tiny margins.
 
 We again analyzed model tuning at this stage. The random forest model, for instance,
-saw only very small changes in roc_auc across our tuning ranges, indicating that
+saw only very small changes in ROC AUC across our tuning ranges, indicating that
 it was performing strongly. The same held for the boosted trees model, while the
 support vector machines model could have been tuned more narrowly still.
 
@@ -260,7 +255,6 @@ autoplot(stack_blend_refined, type = "weights")
 
 @fig-ensemble-2-build shows a heavy increase in RF inclusion in our refinement stage
 ensemble model. This is more in line with what we expect, as the random forest is our best model. 
-Every model type is still included, justifying our choice of moving all four to the refined model stage of the project. 
 
 Since the roc_auc across the board was very high, we didn't see that much overall improvement. However, we did see some increased, overall optimized the models more, and ended up with an ensemble model with a very different breakdown from the first. This model was ultimately analyzed using testing data.
 
@@ -367,15 +361,14 @@ member_predict |>
 
 ### Final thoughts:
 
-- The best individual models in every case were tree-based models. This indicates that the adaptability of these models and ability to fit data was more relevant than the linear model ability to extrapolate in predicting.
+- The best individual models in every case were tree-based models. 
 
-- All models showed slight improvements from the first phase to refinement. However, other than SVM, this was fairly minimal.
+- All models showed slight improvements from the first phase to refinement.
 
 - There was clearly overfitting in order to have a drop off of 0.99 to 0.78 roc_auc.
 
-- It is unclear whether this is something that we did wrong through sampling, variable selection and general tuning, or some issue inherent to the sampling that cannot be avoided due to the very lopsided target variable.
 
-Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud, despite the generally acceptable accuracy of the models.
+Ultimately, these models were able to detect fraud in a limited capacity, showing some potential. However, to actually be used, it is clear that they would need to be better than they are in their current state. It is possible that better predictors need to be used to actually achieve high detection of fraud.
 
 ### Future directions: 
 
