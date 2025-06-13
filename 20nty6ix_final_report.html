@@ -11,7 +11,7 @@
 <meta name="author" content="William Xie">
 <meta name="dcterms.date" content="2025-06-12">
 
-<title>PLACEHOLDER TITLE</title>
+<title>Detecting Vehicle Insurance Fraud using Classification Models</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3050,7 +3050,13 @@ vertical-align: -.125em;
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
 <div id="quarto-sidebar-toc-left" class="sidebar toc-left">
-  
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#model-building-selection-results" id="toc-model-building-selection-results" class="nav-link active" data-scroll-target="#model-building-selection-results">Model Building &amp; Selection Results</a></li>
+  </ul>
+</nav>
 </div>
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
@@ -3058,7 +3064,7 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">PLACEHOLDER TITLE</h1>
+<h1 class="title">Detecting Vehicle Insurance Fraud using Classification Models</h1>
 <p class="subtitle lead"></p><div class="line-block">Final Project<br>
 Data Science 3 with R (STAT 301-3)</div><p></p>
 </div>
@@ -3104,6 +3110,83 @@ Github Repo Link
 <p><a href="https://github.com/stat301-3-2025-spring/final-project-3-20nty6ix.git">Team 26 Github Repo Link</a></p>
 </div>
 </div>
+<section id="model-building-selection-results" class="level1">
+<h1>Model Building &amp; Selection Results</h1>
+<p>Again, Roc_Auc was used to compare models and assess the most optimal hyperparameters due to the unbalanced nature of this dataset.</p>
+<div class="cell">
+<div id="tbl-performance" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Performance and runtimes for each model type
+</figcaption>
+<div aria-describedby="tbl-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">mean_roc_auc</th>
+<th style="text-align: right;">std_err</th>
+<th style="text-align: right;">num_models</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rand_forest</td>
+<td style="text-align: left;">0.991</td>
+<td style="text-align: right;">0.0006</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">boost_tree</td>
+<td style="text-align: left;">0.982</td>
+<td style="text-align: right;">0.0009</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nearest_neighbor</td>
+<td style="text-align: left;">0.951</td>
+<td style="text-align: right;">0.0020</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">svm_rbf</td>
+<td style="text-align: left;">0.902</td>
+<td style="text-align: right;">0.0031</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mlp</td>
+<td style="text-align: left;">0.848</td>
+<td style="text-align: right;">0.0030</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">logistic_reg</td>
+<td style="text-align: left;">0.78</td>
+<td style="text-align: right;">0.0025</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mars</td>
+<td style="text-align: left;">0.775</td>
+<td style="text-align: right;">0.0027</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">null_model</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
 
 </main>
 <!-- /main column -->
