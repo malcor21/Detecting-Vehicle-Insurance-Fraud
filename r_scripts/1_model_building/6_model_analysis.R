@@ -72,9 +72,9 @@ initial_results_table <- initial_results %>%
     std_err = signif(std_err, digits = 3)
   ) %>% 
   rename(
-    `mean_roc_auc` = mean,
-    `num_models` = n
+    `mean_roc_auc` = mean
   ) %>% 
+  select(-n) |> 
   relocate(model, mean_roc_auc, std_err) |> 
   bind_cols(initial_runtimes)
 
