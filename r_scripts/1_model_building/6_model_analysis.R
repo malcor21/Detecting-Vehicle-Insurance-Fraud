@@ -16,6 +16,10 @@ paths <- list.files(
   full.names = TRUE,
   pattern = "null_fit|tune"
 )
+
+# exclude objects from refinement phase
+paths <- paths[!grepl("_refined$", paths)]
+
 for (path in paths){
   load(path)
 }
@@ -35,6 +39,11 @@ initial_results <-
     nn = nn_tune, 
     rf = rf_tune
   )
+
+initial_runtimes <- tictoc_rf |> 
+  bind_rows(tictoc_bt, tictoc_knn, tictoc_svm_rbf, tictoc_nn, 
+            tictoc_en, tictoc_mars, tictoc_null) |> 
+  select(`Runtime (in seconds)` = runtime)
 
 # initial autoplot
 initial_autoplot <- initial_results %>% 
@@ -66,7 +75,8 @@ initial_results_table <- initial_results %>%
     `mean_roc_auc` = mean,
     `num_models` = n
   ) %>% 
-  relocate(model, mean_roc_auc, std_err)
+  relocate(model, mean_roc_auc, std_err) |> 
+  bind_cols(initial_runtimes)
 
 initial_results_table
 
