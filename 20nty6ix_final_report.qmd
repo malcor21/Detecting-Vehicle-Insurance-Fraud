@@ -259,6 +259,8 @@ To summarize the findings from the tuning and ensemble analyses:
 
 ## Model Refinement
 
+The secondary phase of our model building process is a model refinement process in which we examine our most promising model types and conduct a secondary tuning phase for improved model performance. For our refinement process, we added additional pre-processing steps before re-tuning the following models with refined hyperparameter ranges: KNN, SVM, Boosted Tree and Random Forest. These models were chosen for this phase because they were the top performing models based on preliminary tuning results (see @tbl-performance). Additionally, these were also the only models with nonzero coefficients in the ensemble model.
+
 ### Refined Feature Engineering
 
 As described in the Exploratory Data Analysis section, bivariate visualizations of Oracle dataset predictors were used to inform preprocessing changes to the refined models. For all feature engineering objects used during the refinement stage, we:
