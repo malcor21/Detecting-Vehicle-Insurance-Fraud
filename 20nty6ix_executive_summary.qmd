@@ -236,14 +236,7 @@ saw only very small changes in ROC AUC across our tuning ranges, indicating that
 it was performing strongly. The same held for the boosted trees model, while the
 support vector machines model could have been tuned more narrowly still.
 
-```{r}
-#| label: fig-ensemble-2
-#| fig-cap: Ensemble Model Tuning roc_auc
-
-autoplot(stack_blend_refined)
-```
-
-@fig-ensemble-2 shows another strong ensemble performance, with nearly a 1.0 Roc Auc. Due to the general resiliency and adaptability of ensemble models, off of this estimate, we selected it to be our final model. It shows similar performance to RF and BT, but we expect the inclusion of other models to help accomodate for outliers better. The ensemble model was fit and then analyzed in the next section.
+The ensemble model also put up another strong performance, with nearly a 1.0 Roc Auc. Due to the general resiliency and adaptability of ensemble models, off of this estimate, we selected it to be our final model. It shows similar performance to RF and BT, but we expect the inclusion of other models to help accomodate for outliers better. The ensemble model was fit and then analyzed in the next section.
 
 ```{r}
 #| label: fig-ensemble-2-build
